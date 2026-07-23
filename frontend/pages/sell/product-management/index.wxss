@@ -1,0 +1,338 @@
+/* 容器样式 */
+.container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 80rpx;
+  overflow: hidden;
+}
+
+/* 固定头部 */
+.fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #f5f5f5;
+  z-index: 10;
+  box-shadow: 0 1rpx 10rpx rgba(0, 0, 0, 0.05);
+  height: 180rpx;
+}
+
+/* 可滚动内容 */
+.scrollable-content {
+  padding: 1rpx 0rpx 50rpx;
+  margin-top: 180rpx;
+  height: calc(100vh - 180rpx - 90rpx);
+  overflow-y: auto;
+  background-color: #f5f5f5;
+}
+
+
+
+/* 状态标签 */
+.status-tabs {
+  display: flex;
+  background-color: #ffffff;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #eeeeee;
+}
+
+.status-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+  position: relative;
+}
+
+.status-tab.active .status-text {
+  color: #1677ff;
+  font-weight: 500;
+}
+
+.status-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 30%;
+  width: 40%;
+  height: 4rpx;
+  background-color: #1677ff;
+}
+
+.status-text {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.status-count {
+  font-size: 24rpx;
+  color: #666666;
+  margin-top: 8rpx;
+}
+
+/* 排序方式 */
+.sort-section {
+  background-color: #ffffff;
+  margin-top: 10rpx;
+  padding: 0 30rpx;
+}
+
+.sort-title {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sort-title text {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.sort-arrow {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 操作按钮区域 */
+.operations-container {
+  margin-top: 10rpx;
+  padding: 0 20rpx 100rpx;
+}
+
+.product-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20rpx;
+  margin-top: 10rpx;
+  padding: 20rpx;
+  background-color: #ffffff;
+  border-radius: 12rpx;
+}
+
+.product-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20rpx;
+}
+
+.action-btn {
+  padding: 0 24rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  font-size: 24rpx;
+  border-radius: 28rpx;
+  background-color: #f5f5f5;
+  color: #666666;
+}
+
+.action-btn:not(.disabled) {
+  background-color: #1677ff;
+  color: #ffffff;
+}
+
+.action-btn.disabled {
+  background-color: #f5f5f5;
+  color: #cccccc;
+}
+
+/* 发布商品按钮 */
+.publish-section {
+  padding: 20rpx 30rpx;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.publish-btn {
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 32rpx;
+  background-color: #1677ff;
+  color: #ffffff;
+  border-radius: 44rpx;
+}
+
+/* 按钮样式重置 */
+button {
+  margin: 0;
+}
+
+button::after {
+  border: none;
+}
+
+/* 主营规格切换子框架 */
+.switch-spec-overlay {
+  position: fixed;
+  left: 0; right: 0; top: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 999;
+}
+
+.switch-spec-panel {
+  width: 100%;
+  max-height: 70vh;
+  background: #fff;
+  border-top-left-radius: 16rpx;
+  border-top-right-radius: 16rpx;
+  padding: 20rpx 8rpx 20rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  flex: 0 0 auto;
+}
+
+/* 关闭按钮样式 */
+.close-icon {
+  color: #969799;
+  font-size: 28rpx;
+}
+.panel-body {
+  padding: 16rpx 0;
+}
+
+/* 滚动区域高度，确保scroll-view可滚动 */
+.panel-scroll {
+  height: 60vh;
+}
+
+.spec-item {
+  display: flex;
+  gap: 16rpx;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+  align-items: flex-start;
+}
+
+.spec-col-left {
+  flex: 0 0 auto;
+}
+
+.spec-col-middle, .spec-col-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.spec-image {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 8rpx;
+  background: #f7f7f7;
+}
+
+.spec-actions {
+  margin-top: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* 规格切换子框架样式补充 */
+.panel-footer {
+  padding: 24rpx;
+  border-top: 1px solid #f0f0f0;
+  background: #fff;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 64rpx;
+  background-color: #07c160;
+  color: #fff;
+  border: none;
+  border-radius: 8rpx;
+}
+.spec-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.spec-actions {
+  margin-top: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-right: 0;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16rpx;
+  row-gap: 8rpx;
+}
+
+.spec-text {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spec-text.half {
+  width: auto;
+}
+
+.spec-text.full {
+  width: 100%;
+  grid-column: 1 / -1;
+}
+
+.spec-row {
+  margin-top: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.switch-inline {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.switch-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.inventory-row {
+  margin-top: 8rpx;
+  display: flex;
+  align-items: center;
+}
+
+.inventory-input {
+  flex: 1;
+  height: 64rpx;
+  border: 1rpx solid #e5e5e5;
+  border-radius: 8rpx;
+  padding: 0 16rpx;
+  font-size: 26rpx;
+}
+.spec-actions switch {
+  margin-left: auto;
+}

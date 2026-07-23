@@ -1,0 +1,151 @@
+<!-- 商家入驻页面 -->
+<view class="business-register-container">
+  
+
+  <!-- 滚动区域 -->
+  <scroll-view class="scroll-content" scroll-y="true" shows-scrollbar="false" enhanced="true" bounces="true">
+    <!-- 表单区域 -->
+    <form class="register-form" bindsubmit="onSubmit">
+    <!-- 工商信息 -->
+    <view class="form-section">
+      <text class="section-title">工商信息</text>
+      
+      <!-- 营业执照信息 -->
+      <view class="license-upload">
+        <view class="upload-item" bindtap="onUploadLicense">
+          <image wx:if="{{licenseImage}}" src="{{licenseImage}}" class="uploaded-image" mode="aspectFill" lazy-load="true"/>
+          <view wx:else class="upload-placeholder">
+            <image src="/assets/icons/camera.png" class="camera-icon" lazy-load="true"/>
+            <text class="upload-text">上传营业执照图片</text>
+          </view>
+        </view>
+        <view class="license-example" bindtap="showLicenseExample">
+          <image src="/assets/icons/license-example.jpg" class="example-image" mode="aspectFill" lazy-load="true"/>
+          <text class="example-text">例</text>
+        </view>
+      </view>
+      
+      <!-- 入驻人信息 -->
+      <view class="id-card-upload">
+        <view class="id-card-item" bindtap="onUploadIdFront">
+          <image wx:if="{{idFrontImage}}" src="{{idFrontImage}}" class="id-image" mode="aspectFill" lazy-load="true"/>
+          <view wx:else class="id-placeholder">
+            <image src="/assets/icons/add.png" class="add-icon" lazy-load="true"/>
+          </view>
+          <text class="id-card-label">上传身份证人像面</text>
+        </view>
+        <view class="id-card-item" bindtap="onUploadIdBack">
+          <image wx:if="{{idBackImage}}" src="{{idBackImage}}" class="id-image" mode="aspectFill" lazy-load="true"/>
+          <view wx:else class="id-placeholder">
+            <image src="/assets/icons/add.png" class="add-icon"/>
+          </view>
+          <text class="id-card-label">上传身份证国徽面</text>
+        </view>
+      </view>
+      <text class="id-card-hint" bindtap="showIdCardExample">查看示例</text>
+    </view>
+
+    <!-- 商家信息 -->
+    <view class="form-section">
+      <text class="section-title">商家信息</text>
+      <view class="shop-info">
+         
+
+
+        <!-- 商家头像 -->
+        <view class="form-group avatar-group">
+          <text class="form-label">商家头像<text class="required">*</text></text>
+          <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+            <image class="avatar-img" src="{{avatarUrl || '/assets/icons/default-avatar.png'}}" mode="aspectFill" lazy-load="true"></image>
+          </button>
+          <text class="avatar-tip">点击上传头像</text>
+        </view>
+        
+        <!-- 商家名称 -->
+        <view class="form-group">
+          <text class="form-label">商家名称<text class="required">*</text></text>
+          <view class="shop-name-input-container">
+            <input class="form-input shop-name-input" name="shopName" placeholder="请输入40个汉字内的商家名称" value="{{shopName}}" bindinput="onShopNameInput" maxlength="40"/>
+            <button wx:if="{{shopName.trim() !== ''}}" class="check-name-btn" bindtap="checkShopName">检查重名</button>
+          </view>
+        </view>
+        
+        <!-- 手机号信息 -->
+        <view class="form-group">
+          <text class="form-label">联系电话<text class="required">*</text></text>
+          <!-- 使用现有手机号复选框 -->
+          <view class="phone-checkbox" bindtap="toggleUseExistingPhone">
+            <view class="checkbox-icon {{useExistingPhone ? 'checked' : ''}}">
+              <view wx:if="{{useExistingPhone}}" class="checkbox-inner"></view>
+            </view>
+            <text class="phone-checkbox-text">使用现有手机号：{{phoneNum}}</text>
+          </view>
+          
+          <!-- 手机号实时验证框，仅在取消选中时显示 -->
+          <view wx:if="{{!useExistingPhone}}" class="phone-verification">
+            <button class="phone-btn" open-type="getRealtimePhoneNumber" bindgetrealtimephonenumber="onGetPhoneNumber">
+              {{phoneCode ? '已获取手机号' : '点击授权手机号'}}
+            </button>
+          </view>
+        </view>
+        
+        <!-- 资质文件上传 -->
+        <view class="form-group">
+          <view class="qualification-checkbox" bindtap="toggleQualificationCheckbox">
+            <view class="checkbox-icon {{hasQualificationFiles ? 'checked' : ''}}">
+              <view wx:if="{{hasQualificationFiles}}" class="checkbox-inner"></view>
+            </view>
+            <text class="qualification-checkbox-text">添加资质文件</text>
+          </view>
+          
+          <!-- 资质文件图片上传区域，仅在选中时显示 -->
+          <view wx:if="{{hasQualificationFiles}}" class="qualification-upload-section">
+            <!-- 选择图片按钮 -->
+            <button wx:if="{{qualificationImages.length < maxImagesCount}}" class="add-image-btn" type="default" bindtap="chooseQualificationImage">
+              选择图片
+            </button>
+            
+            <!-- 已上传图片列表 -->
+            <view wx:if="{{qualificationImages.length > 0}}" class="qualification-images-list">
+              <view wx:for="{{qualificationImages}}" wx:key="index" class="qualification-image-item">
+                <image src="{{item}}" class="qualification-image" mode="aspectFill" lazy-load="true"></image>
+                <view class="delete-image-btn" bindtap="deleteQualificationImage" data-index="{{index}}">
+                  <text class="delete-icon">×</text>
+                </view>
+              </view>
+            </view>
+            
+            <text class="qualification-hint">最多可上传{{maxImagesCount}}张图片，已上传{{qualificationImages.length}}张</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 协议勾选 -->
+    <view class="agreement-section">
+      <view class="agreement-checkbox {{isAgreed ? 'checked' : ''}}" bindtap="toggleAgreement">
+        <view class="checkbox-icon"></view>
+      </view>
+      <text class="agreement-text">我同意《蚝门平台合作协议》</text>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" form-type="submit" disabled="{{!canSubmit}}" loading="{{loading}}">
+      提交审核
+    </button>
+  </form>
+  </scroll-view>
+
+  <!-- 加载提示 -->
+  <loading wx:if="{{loading && !isSubmitting}}" class="loading-toast"/>
+
+  <!-- 自定义图片预览弹窗 -->
+  <view class="image-preview-modal" wx:if="{{showPreviewModal}}" bindtap="closePreviewModal">
+    <view class="preview-content" catchtap="stopPropagation">
+      <image src="{{previewImageSrc}}" class="preview-image" mode="aspectFit" lazy-load="true"/>
+      <view class="close-button" bindtap="closePreviewModal">
+        <image src="/assets/icons/back.png" class="close-icon" lazy-load="true"/>
+      </view>
+    </view>
+  </view>
+</view>

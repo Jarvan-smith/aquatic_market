@@ -1,0 +1,93 @@
+<!-- 关于我们页面 -->
+<view class="about-us-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-left" bindtap="onBackTap">
+      <image src="/assets/icons/back.png" mode="aspectFill" lazy-load="true"></image>
+    </view>
+    <view class="header-title">关于我们</view>
+    <view class="header-right"></view>
+  </view>
+
+  <!-- 应用信息 -->
+  <view class="app-info-section">
+    <view class="app-logo">
+      <image src="/assets/icons/app-logo.png" mode="aspectFill" lazy-load="true"></image>
+    </view>
+    <view class="app-name">{{appInfo.name}}</view>
+    <view class="app-version">{{appInfo.version}}</view>
+    <view class="app-description">{{appInfo.description}}</view>
+  </view>
+
+  <!-- 公司信息 -->
+  <view class="company-info-section">
+    <view class="info-item" bindtap="viewWebsite">
+      <view class="info-left">
+        <image class="info-icon" src="/assets/icons/website.png" lazy-load="true"></image>
+        <text class="info-text">官方网站</text>
+      </view>
+      <view class="info-right">
+        <text class="info-value">www.haomengmarket.com</text>
+        <image class="info-arrow" src="/assets/icons/arrow-right.png" lazy-load="true"></image>
+      </view>
+    </view>
+    
+    <view class="info-item" bindtap="contactSupport">
+      <view class="info-left">
+        <image class="info-icon" src="/assets/icons/contact.png" lazy-load="true"></image>
+        <text class="info-text">联系客服</text>
+      </view>
+      <view class="info-right">
+        <text class="info-value">{{appInfo.phone}}</text>
+        <image class="info-arrow" src="/assets/icons/arrow-right.png"></image>
+      </view>
+    </view>
+    
+    <view class="info-item">
+      <view class="info-left">
+        <image class="info-icon" src="/assets/icons/company.png" lazy-load="true"></image>
+        <text class="info-text">公司名称</text>
+      </view>
+      <view class="info-right">
+        <text class="info-value">{{appInfo.company}}</text>
+      </view>
+    </view>
+    
+    <view class="info-item">
+      <view class="info-left">
+        <image class="info-icon" src="/assets/icons/email.png" lazy-load="true"></image>
+        <text class="info-text">电子邮箱</text>
+      </view>
+      <view class="info-right">
+        <text class="info-value">{{appInfo.email}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 社交媒体 -->
+  <view class="social-section">
+    <view class="section-title">关注我们</view>
+    <view class="social-list">
+      <view class="social-item" wx:for="{{socialLinks}}" wx:key="index">
+        <image class="social-icon" src="{{item.icon}}" mode="aspectFill" lazy-load="true"></image>
+        <text class="social-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 协议与政策 -->
+  <view class="agreement-section">
+    <view class="agreement-item" bindtap="viewUserAgreement">
+      <text class="agreement-text">用户协议</text>
+    </view>
+    <view class="agreement-divider"></view>
+    <view class="agreement-item" bindtap="viewPrivacyPolicy">
+      <text class="agreement-text">隐私政策</text>
+    </view>
+  </view>
+
+  <!-- 版权信息 -->
+  <view class="copyright-section">
+    <text class="copyright-text">{{copyright}}</text>
+  </view>
+</view>

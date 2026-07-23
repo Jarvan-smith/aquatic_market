@@ -1,0 +1,104 @@
+/* 消息设置页面样式 */
+.message-settings-container {
+  background-color: #f7f7f7;
+  min-height: 100vh;
+}
+
+/* 页面头部 */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 90rpx;
+  background-color: #ffffff;
+  padding: 0 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.header-left {
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-left image {
+  width: 24rpx;
+  height: 44rpx;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.header-right {
+  width: 44rpx;
+}
+
+/* 设置列表 */
+.settings-list {
+  background-color: #ffffff;
+  margin-top: 20rpx;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-item-left {
+  flex: 1;
+  margin-right: 30rpx;
+}
+
+.setting-text {
+  display: block;
+  font-size: 32rpx;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.setting-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #999999;
+  line-height: 1.4;
+}
+
+.setting-item-right {
+  display: flex;
+  align-items: center;
+}
+
+/* 提示信息 */
+.tips-section {
+  padding: 30rpx;
+  text-align: center;
+}
+
+.tips-text {
+  font-size: 26rpx;
+  color: #999999;
+  line-height: 1.6;
+}
+
+/* 适配不同设备的样式 */
+@media screen and (min-width: 768px) {
+  .page-header {
+    padding: 0 40rpx;
+  }
+  
+  .setting-item {
+    padding: 35rpx 40rpx;
+  }
+}

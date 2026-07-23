@@ -1,0 +1,57 @@
+<!-- 商家审核页面 -->
+<view class="business-review-container">
+  <!-- 标签页导航 - 始终显示 -->
+  <view class="tabs-container">
+    <view class="tab {{activeTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-tab="0">
+      <text class="tab-text">审核中({{pendingCount}})</text>
+    </view>
+    <view class="tab {{activeTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-tab="1">
+      <text class="tab-text">未正常营业({{inactiveCount}})</text>
+    </view>
+  </view>
+
+  <!-- 商家列表 -->
+  <view class="business-list">
+    <block wx:if="{{businessList.length > 0}}">
+        <block wx:for="{{businessList}}" wx:key="id">
+         <view class="business-item {{index === selectedIndex ? 'selected' : ''}}" bindtap="selectBusiness" data-index="{{index}}">
+            <!-- 商家信息 -->
+            <view class="business-info">
+              <view class="avatar-container">
+                <!-- 头像渲染，使用简化的表达式 -->
+                <image 
+                  class="business-avatar" 
+                  src="{{avatarPaths[item.avatarUrl] || '/assets/icons/default-avatar.png'}}" 
+                  mode="aspectFill"
+                  lazy-load="false"
+                ></image>
+              </view>
+              <view class="business-details">
+                <text class="business-name">{{item.name || '未知商家'}}</text>
+                <text class="business-type">{{item.type || '未知类型'}}</text>
+              </view>
+            </view>
+          </view>
+          <!-- 每隔9个商家添加一条不可见的横线作为分页标记 -->
+          <view wx:if="{{(index + 1) % 9 === 0 && (index + 1) < businessList.length}}" 
+                class="pagination-marker" 
+                id="marker-{{(index + 1) / 9 | 0}}"
+                data-pageindex="{{(index + 1) / 9 | 0}}">
+          </view>
+        </block>
+        
+        <!-- 底部提示：没有更多数据 -->
+        <view wx:if="{{!hasMoreData}}" class="no-more">没有更多数据了</view>
+    </block>
+    
+    <!-- 空状态 -->
+    <view wx:else class="empty-tip">暂无数据</view>
+    
+    <!-- 加载中提示 -->
+    <view wx:if="{{isLoading}}" class="loading-container">
+      <view class="loading-content">
+        <text class="loading-text">加载中...</text>
+      </view>
+    </view>
+  </view>
+</view>

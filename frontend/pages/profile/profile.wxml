@@ -1,0 +1,79 @@
+<!-- 我的页面 - 用户信息与功能入口 -->
+<view class="profile-container">
+  <!-- 用户信息区域 -->
+  <view class="user-info">
+    <image class="avatar" src="{{avatarTempPath}}" bindtap="navigateToUserEdit" lazy-load="true"></image>
+    <view class="user-details">
+        <text class="nickname" bindtap="navigateToUserEdit">{{roleData.nickName || '未登录'}}</text>
+        <text class="phoneNum" bindtap="navigateToUserEdit">{{roleData.phoneNum || '未登录'}}</text>
+        <view class="address-setting">
+          <text class="address" bindtap="navigateToAddress">地址库 ></text>
+        </view>
+      </view>
+      <view class="user-actions">
+        <button class="setting-btn" bindtap="navigateToSetting">
+          <image src="/assets/icons/setting.png" lazy-load="true"></image>
+        </button>
+        <button class="setting-btn" bindtap="navigateToBusinessRegister">
+          <image src="/assets/icons/add-role.png" lazy-load="true"></image>
+        </button>
+      </view>
+  </view>
+
+  <!-- 订单状态区域 -->
+  <view class="order-section">
+    <text class="section-title">我的购入</text>
+    <text class="view-all" bindtap="navigateToAllOrders">查看全部</text>
+    <view class="order-states">
+      <view class="state-item" bindtap="navigateToOrderList" data-type="pendingPayment">
+        <image src="/assets/icons/order-pending.png" lazy-load="true"></image>
+        <text>待付款</text>
+        <text class="badge" wx:if="{{orderCounts.pendingPayment > 0}}">{{orderCounts.pendingPayment}}</text>
+      </view>
+      <view class="state-item" bindtap="navigateToOrderList" data-type="grouping">
+        <image src="/assets/icons/order-grouping.png" lazy-load="true"></image>
+        <text>团购中</text>
+        <text class="badge" wx:if="{{orderCounts.grouping > 0}}">{{orderCounts.grouping}}</text>
+      </view>
+      <view class="state-item" bindtap="navigateToOrderList" data-type="pendingShipment">
+        <image src="/assets/icons/order-shipping.png" lazy-load="true"></image>
+        <text>待发货</text>
+        <text class="badge" wx:if="{{orderCounts.pendingShipment > 0}}">{{orderCounts.pendingShipment}}</text>
+      </view>
+      <view class="state-item" bindtap="navigateToOrderList" data-type="pendingReceipt">
+        <image src="/assets/icons/order-receiving.png" lazy-load="true"></image>
+        <text>待收货</text>
+        <text class="badge" wx:if="{{orderCounts.pendingReceipt > 0}}">{{orderCounts.pendingReceipt}}</text>
+      </view>
+      <view class="state-item" bindtap="navigateToOrderList" data-type="pendingReview">
+        <image src="/assets/icons/order-review.png" lazy-load="true"></image>
+        <text>评价</text>
+        <text class="badge" wx:if="{{orderCounts.pendingReview > 0}}">{{orderCounts.pendingReview}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能图标区域 -->
+  <view class="features-grid">
+    <view class="feature-item" bindtap="navigateToCollection">
+      <image src="/assets/icons/collection.png" lazy-load="true"></image>
+      <text>商品收藏</text>
+    </view>
+    <view class="feature-item" bindtap="navigateToShopFollow">
+      <image src="/assets/icons/shop-follow.png" lazy-load="true"></image>
+      <text>商家关注</text>
+    </view>
+    <view class="feature-item" bindtap="navigateToBrowseHistory">
+      <image src="/assets/icons/browse-history.png" lazy-load="true"></image>
+      <text>浏览记录</text>
+    </view>
+    <view class="feature-item" bindtap="navigateToRefund">
+      <image src="/assets/icons/refund.png" lazy-load="true"></image>
+      <text>退款售后</text>
+    </view>
+    <view class="feature-item" bindtap="navigateToWallet">
+      <image src="/assets/icons/wallet.png" lazy-load="true"></image>
+      <text>钱包</text>
+    </view>
+  </view>
+</view>

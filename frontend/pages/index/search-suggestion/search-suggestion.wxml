@@ -1,0 +1,47 @@
+<!-- 搜索建议页面 -->
+<view class="search-container">
+  <!-- 页面头部 - 与设置页面样式一致 -->
+  <view class="page-header">
+    <view class="header-left" bindtap="onBack">
+      <image src="/assets/icons/back.png" mode="aspectFit"></image>
+    </view>
+    <view class="header-right">
+    </view>
+  </view>
+
+  <!-- 搜索输入区域 -->
+  <view class="search-input-section">
+    <view class="search-input-wrapper">
+      <image class="search-icon" src="/assets/icons/magnifier.png" mode="aspectFit"></image>
+      <input 
+        class="search-input" 
+        placeholder="请输入商品名称" 
+        value="{{keyword}}"
+        bindinput="onInput"
+        bindconfirm="onSearch"
+        confirm-type="search"
+        auto-focus="true"
+      />
+      <text class="search-btn" bindtap="onSearch">搜索</text>
+    </view>
+  </view>
+
+  <!-- 最近搜索区域 - 使用小程序标准列表样式 -->
+  <view class="recent-searches-section" wx:if="{{recentSearches.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">最近搜索</text>
+      <text class="clear-all-btn" bindtap="onClearAllRecentSearches">清除全部</text>
+    </view>
+    
+    <view class="recent-search-list">
+      <view class="recent-search-item" wx:for="{{recentSearches}}" wx:key="index">
+        <text class="search-keyword" bindtap="onRecentSearchTap" data-keyword="{{item}}">{{item}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 空状态提示 -->
+  <view class="empty-state" wx:if="{{recentSearches.length === 0}}">
+    <text>暂无最近搜索记录</text>
+  </view>
+</view>

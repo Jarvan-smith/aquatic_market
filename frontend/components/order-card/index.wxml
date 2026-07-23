@@ -1,0 +1,47 @@
+<view class="order-card" bindtap="onOrderClick">
+  <!-- 订单头部：店铺信息 -->
+  <view class="order-header">
+    <image class="shop-avatar" src="../../assets/icons/default-avatar.png" mode="aspectFit"></image>
+    <view class="shop-info">
+      <text class="shop-name">{{order.storeName || '店铺名称'}}</text>
+      <text class="shop-arrow">›</text>
+    </view>
+    <text class="order-status">{{order.orderStatus || '订单状态'}}</text>
+  </view>
+
+  <!-- 订单商品信息 -->
+  <view class="order-products">
+    <block wx:for="{{order.orderItems || []}}" wx:key="id">
+      <view class="product-item">
+        <image class="product-image" src="{{item.productImage || '../../assets/icons/default-product.png'}}" mode="aspectFit"></image>
+        <view class="product-info">
+          <text class="product-name">{{item.productName || '商品名称'}}</text>
+          <view class="product-detail">
+            <text class="product-spec">{{item.specName || ''}}</text>
+            <view class="product-quantity">
+              <text>x{{item.quantity || 1}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 订单价格信息 -->
+  <view class="order-price">
+    <text class="price-label">共{{order.totalCount || 0}}件商品 合计：</text>
+    <text class="price-symbol">¥</text>
+    <text class="price-value">{{order.totalAmount || '0.00'}}</text>
+  </view>
+
+  <!-- 订单操作按钮 -->
+  <view class="order-actions">
+    <button class="action-btn primary" catchtap="onPayOrder" wx:if="{{order.orderStatus === '待付款'}}" data-id="{{order.orderId}}">支付</button>
+    <button class="action-btn secondary" catchtap="onMoreActions" wx:if="{{order.orderStatus === '待收货' || order.orderStatus === '待评价'}}" data-id="{{order.orderId}}">更多</button>
+    <button class="action-btn secondary" catchtap="onApplyRefund" wx:if="{{order.orderStatus === '待收货' || order.orderStatus === '待评价'}}" data-id="{{order.orderId}}">申请退款</button>
+    <button class="action-btn primary" catchtap="onViewLogistics" wx:if="{{order.orderStatus === '待收货'}}" data-id="{{order.orderId}}">查看物流</button>
+    <button class="action-btn primary" catchtap="onConfirmReceipt" wx:if="{{order.orderStatus === '待收货'}}" data-id="{{order.orderId}}">确认收货</button>
+    <button class="action-btn secondary" catchtap="onAgainGroup" wx:if="{{order.orderStatus === '待评价'}}" data-id="{{order.orderId}}">再次拼单</button>
+    <button class="action-btn primary" catchtap="onReviewReward" wx:if="{{order.orderStatus === '待评价'}}" data-id="{{order.orderId}}">评价返现</button>
+  </view>
+</view>

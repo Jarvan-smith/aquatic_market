@@ -1,0 +1,29 @@
+.profile-container { background-color: #f5f5f5; min-height: 100vh; padding-bottom: 60px; }
+
+/* 用户信息区域 */
+.user-info { display: flex; align-items: center; padding: 30rpx 20rpx; background-color: #fff; }
+.avatar { width: 120rpx; height: 120rpx; border-radius: 50%; margin-right: 20rpx; }
+.user-details { flex: 1; }
+.nickname { font-size: 32rpx; font-weight: 500; margin-bottom: 10rpx; display: block; }
+.address-setting { display: flex; align-items: center; color: #666; font-size: 26rpx; }
+.address { margin-right: 5rpx; }
+.arrow { width: 24rpx; height: 24rpx; }
+.user-actions { display: flex; flex-direction: column; align-items: center; gap: 20rpx; }
+.setting-btn { background: none; border: none; padding: 0; width: 80rpx; height: 80rpx; }
+.setting-btn image { width: 60rpx; height: 60rpx; }
+
+/* 订单状态区域 */
+.order-section { background-color: #fff; margin-top: 20rpx; padding: 20rpx; }
+.section-title { font-size: 30rpx; font-weight: 500; margin-bottom: 20rpx; display: inline-block; }
+.view-all { color: #007aff; font-size: 26rpx; float: right; margin-top: 5rpx; }
+.order-states { display: flex; justify-content: space-around; margin-top: 20rpx; }
+.state-item { display: flex; flex-direction: column; align-items: center; position: relative; }
+.state-item image { width: 50rpx; height: 50rpx; margin-bottom: 10rpx; }
+.state-item text { font-size: 26rpx; color: #333; }
+.badge { position: absolute; top: -5rpx; right: -5rpx; background-color: #ff4d4f; color: white; font-size: 20rpx; width: 28rpx; height: 28rpx; border-radius: 50%; display: flex; justify-content: center; align-items: center; }
+
+/* 功能图标区域 */
+.features-grid { display: flex; flex-wrap: wrap; background-color: #fff; margin-top: 20rpx; padding: 20rpx; }
+.feature-item { display: flex; flex-direction: column; align-items: center; width: 20%; margin-top: 30rpx; }
+.feature-item image { width: 60rpx; height: 60rpx; margin-bottom: 15rpx; }
+.feature-item text { font-size: 26rpx; color: #333; }

@@ -1,0 +1,83 @@
+<!-- 意见反馈页面 -->
+<view class="feedback-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-left" bindtap="onBackTap">
+      <image src="/assets/icons/back.png" mode="aspectFill" lazy-load="true"></image>
+    </view>
+    <view class="header-title">意见反馈</view>
+    <view class="header-right">
+      <button class="submit-btn" bindtap="submitFeedback" disabled="{{isSubmitting}}">
+        {{isSubmitting ? '提交中...' : '提交'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 反馈类型选择 -->
+  <view class="feedback-type-section">
+    <view class="section-label">反馈类型 <text class="required">*</text></view>
+    <view class="type-list">
+      <view 
+        class="type-item {{feedbackType === item.id ? 'selected' : ''}}" 
+        wx:for="{{feedbackTypes}}" 
+        wx:key="id"
+        bindtap="selectFeedbackType"
+        data-id="{{item.id}}"
+      >
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 反馈内容输入 -->
+  <view class="feedback-content-section">
+    <view class="section-label">反馈内容 <text class="required">*</text></view>
+    <textarea 
+      class="content-textarea" 
+      placeholder="请详细描述您遇到的问题或建议（至少10个字符）" 
+      placeholder-class="textarea-placeholder"
+      bindinput="inputFeedbackContent"
+      value="{{feedbackContent}}"
+      maxlength="500"
+      auto-height
+    ></textarea>
+    <view class="content-count">{{feedbackContent.length}}/500</view>
+  </view>
+
+  <!-- 联系方式 -->
+  <view class="contact-info-section">
+    <view class="section-label">联系方式（选填）</view>
+    <input 
+      class="contact-input" 
+      placeholder="请留下您的手机号或邮箱，方便我们联系您" 
+      bindinput="inputContactInfo"
+      value="{{contactInfo}}"
+    />
+  </view>
+
+  <!-- 图片上传 -->
+  <view class="image-upload-section">
+    <view class="section-label">上传图片（选填）</view>
+    <view class="image-list">
+      <!-- 上传按钮 -->
+      <view class="image-item upload-btn" bindtap="chooseImage" wx:if="{{images.length < maxImages}}">
+        <image src="/assets/icons/upload.png" mode="aspectFill" lazy-load="true"></image>
+        <text>添加图片</text>
+      </view>
+      
+      <!-- 已上传的图片 -->
+      <view class="image-item" wx:for="{{images}}" wx:key="index">
+        <image 
+          src="{{item}}" 
+          mode="aspectFill"
+          bindtap="previewImage"
+          data-index="{{index}}"
+        ></image>
+        <view class="image-delete" bindtap="deleteImage" data-index="{{index}}">
+          <image src="/assets/icons/delete.png" mode="aspectFill" lazy-load="true"></image>
+        </view>
+      </view>
+    </view>
+    <view class="image-hint">最多上传{{maxImages}}张图片，每张不超过5MB</view>
+  </view>
+</view>

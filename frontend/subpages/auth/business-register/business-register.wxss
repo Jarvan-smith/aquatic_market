@@ -1,0 +1,528 @@
+/* 页面容器样式 */
+.business-register-container {
+  min-height: 100vh;
+  padding-bottom: 100rpx;
+  background-color: #f7f7f7;
+  box-sizing: border-box;
+}
+
+
+
+
+
+
+
+/* 页面头部样式 - 已被自定义导航栏替代 */
+.page-header {
+  display: none; /* 隐藏默认头部，使用自定义导航栏 */
+}
+
+/* 滚动区域样式 */
+.scroll-content {
+  width: 100%;
+  height: 100vh;
+  padding-top: 100rpx; /* 为自定义导航栏留出空间 */
+  box-sizing: border-box;
+}
+
+/* 表单区域样式 */
+.register-form {
+  padding: 0 32rpx;
+  padding-bottom: 60rpx;
+}
+
+.form-section {
+  margin-bottom: 40rpx;
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 28rpx;
+  display: block;
+}
+
+/* 营业执照上传样式 */
+.license-upload {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.upload-item {
+  flex: 1;
+  height: 288rpx;
+  border: 2rpx dashed #dddddd;
+  border-radius: 12rpx;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.uploaded-image {
+  width: 100%;
+  height: 100%;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #999999;
+}
+
+.camera-icon {
+  width: 96rpx;
+  height: 96rpx;
+  margin-bottom: 24rpx;
+}
+
+.upload-text {
+  font-size: 28rpx;
+}
+
+.license-example {
+  flex: 1;
+  height: 288rpx;
+  border: 2rpx solid #dddddd;
+  border-radius: 12rpx;
+  overflow: hidden;
+  position: relative;
+}
+
+.example-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.example-text {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  font-size: 28rpx;
+  padding: 12rpx 20rpx;
+  border-radius: 10rpx;
+}
+
+/* 身份证上传样式 */
+.id-card-upload {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.id-card-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.id-image {
+  width: 100%;
+  height: 288rpx;
+  border: 2rpx solid #dddddd;
+  border-radius: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.id-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #999999;
+  width: 100%;
+  height: 288rpx;
+  border: 2rpx solid #dddddd;
+  border-radius: 12rpx;
+}
+
+.id-card-label {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.add-icon {
+  width: 72rpx;
+  height: 72rpx;
+  margin-bottom: 24rpx;
+}
+
+.id-card-hint {
+  font-size: 28rpx;
+  color: #3c4faf;
+  text-align: right;
+  display: block;
+}
+
+/* 资质文件样式 */
+.qualification-checkbox {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.qualification-checkbox-text {
+  font-size: 28rpx;
+  color: #333333;
+  margin-left: 16rpx;
+}
+
+.qualification-upload-section {
+  margin-top: 24rpx;
+  padding-left: 60rpx;
+}
+
+.add-image-btn {
+  width: 200rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  background-color: #f5f5f5;
+  border: 1px solid #dddddd;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #666666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.qualification-images-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.qualification-image-item {
+  width: 160rpx;
+  height: 160rpx;
+  position: relative;
+}
+
+.qualification-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 12rpx;
+}
+
+.delete-image-btn {
+  position: absolute;
+  top: -20rpx;
+  right: -20rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 32rpx;
+  line-height: 1;
+}
+
+.qualification-hint {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 8rpx;
+}
+
+/* 商家信息样式 */
+.shop-info {
+  margin-top: 8rpx;
+}
+
+.form-group {
+  margin-bottom: 28rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.required {
+  color: #ff4d4f;
+}
+
+.form-input {
+  width: 100%;
+  height: 88rpx;
+  background-color: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 0 28rpx;
+  font-size: 28rpx;
+  color: #333333;
+  box-sizing: border-box;
+}
+
+/* 商家名称输入框容器 */
+.shop-name-input-container {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+/* 商家名称输入框 */
+.shop-name-input {
+  flex: 1;
+}
+
+/* 检查重名按钮 */
+.check-name-btn {
+  min-width: 180rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  background-color: #3c4faf;
+  color: #ffffff;
+  font-size: 28rpx;
+  border-radius: 36rpx;
+  margin: 0;
+  padding: 0;
+  /* 确保文字垂直居中的额外样式 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: normal;
+}
+
+.shop-name-hint {
+  font-size: 26rpx;
+  color: #999999;
+  display: block;
+}
+
+/* 手机号复选框样式 */
+.phone-checkbox {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.checkbox-icon {
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid #dddddd;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  background-color: #ffffff;
+}
+
+.checkbox-icon.checked {
+  background-color: #3c4faf;
+  border-color: #3c4faf;
+}
+
+.checkbox-inner {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background-color: #ffffff;
+}
+
+.phone-checkbox-text {
+  font-size: 35rpx;
+  color: #333333;
+}
+
+/* 手机号验证样式 */
+.phone-verification {
+  margin-top: 16rpx;
+}
+
+.phone-btn {
+  width: 100%;
+  height: 88rpx;
+  background-color: #f5f5f5;
+  border: 2rpx solid #dddddd;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #333333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+/* 协议勾选样式 */
+.agreement-section {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin: 32rpx 0;
+}
+
+.agreement-checkbox {
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid #dddddd;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.agreement-checkbox.checked {
+  background-color: #3c4faf;
+  border-color: #3c4faf;
+}
+
+.agreement-checkbox.checked .checkbox-icon {
+  width: 24rpx;
+  height: 16rpx;
+  /* background-image: url('/assets/icons/checked.png'); */
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.agreement-text {
+  font-size: 28rpx;
+  color: #666666;
+  flex: 1;
+}
+
+/* 提交按钮样式 */
+.submit-btn {
+  width: 100%;
+  height: 96rpx;
+  background-color: #3c4faf;
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 48rpx;
+  margin-top: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.submit-btn[disabled] {
+  background-color: #cccccc;
+  color: #ffffff;
+}
+
+/* 加载提示样式 */
+.loading-toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+}
+
+/* 自定义图片预览弹窗样式 */
+.image-preview-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.preview-image {
+  max-width: 90%;
+  max-height: 80%;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.close-button {
+  position: absolute;
+  top: 40rpx;
+  right: 40rpx;
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 2rpx solid #dddddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.3);
+}
+
+.close-icon {
+  width: 40rpx;
+  height: 40rpx;
+  transform: rotate(180deg);
+}
+
+/* 如果关闭图标不明显，可以添加文字提示 */
+.close-button::after {
+  content: '关闭';
+  position: absolute;
+  top: 90rpx;
+  right: 0;
+  font-size: 24rpx;
+  color: #ffffff;
+  white-space: nowrap;
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+/* 商家头像上传样式 */
+.avatar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 36rpx;
+}
+
+.avatar-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  width: 200rpx;
+  height: 200rpx;
+  margin: 16rpx 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-img {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  border: 1rpx solid #eee;
+}
+
+.avatar-tip {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 8rpx;
+}

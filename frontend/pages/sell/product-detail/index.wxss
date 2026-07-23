@@ -1,0 +1,818 @@
+/* 商品详情页面样式 */
+.product-detail-container {
+  padding-bottom: 100rpx;
+  background-color: #f5f5f5;
+}
+
+/* 头部样式 */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 88rpx;
+  background-color: rgba(255, 255, 255, 0.9);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+}
+
+.back-button {
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: #333;
+}
+
+/* 图片轮播样式 */
+.image-carousel {
+  margin-top: 88rpx;
+  width: 100%;
+  height: auto;
+  background-color: #fff;
+}
+
+/* 让swiper填满比例容器 */
+.ratio-fill-swiper {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 9:7 比例容器 */
+.ratio-9-7-box {
+  position: relative;
+  width: 100%;
+  padding-top: 77.777%; /* 7 / 9 * 100% */
+  background-color: #ffffff;
+}
+
+/* 填充拉伸模式的图片，撑满比例容器 */
+.ratio-9-7-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.image-carousel swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.image-carousel image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 商品基本信息样式 */
+.product-info {
+  padding: 30rpx 24rpx;
+  background-color: #fff;
+  margin-bottom: 10rpx;
+}
+
+.product-name {
+  font-size: 36rpx;
+  color: #333;
+  line-height: 52rpx;
+  margin-bottom: 20rpx;
+}
+
+.product-price {
+  font-size: 40rpx;
+  color: #e64340;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+  display: flex;
+  align-items: baseline;
+}
+
+.price-symbol {
+  font-size: 32rpx;
+  margin-right: 10rpx;
+}
+
+.price-note {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 10rpx;
+}
+
+.product-price1 {
+  margin-top: 8rpx;
+  display: flex;
+  align-items: baseline;
+}
+
+.price1-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-right: 6rpx;
+}
+
+.price1-symbol {
+  color: #999;
+  font-size: 20rpx;
+}
+
+.price1-value {
+  color: #999;
+  font-size: 28rpx;
+  text-decoration: line-through;
+  margin-right: 10rpx;
+}
+
+.product-type {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 数量选择样式 */
+.quantity-section {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+}
+
+.quantity-label {
+  font-size: 28rpx;
+  color: #333;
+  margin-right: 20rpx;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+}
+
+.quantity-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1rpx solid #ddd;
+  background-color: #f5f5f5;
+  border-radius: 6rpx;
+}
+
+.quantity-btn:active {
+  background-color: #e5e5e5;
+}
+
+.quantity-btn-text {
+  font-size: 36rpx;
+  color: #333;
+}
+
+.quantity-input {
+  width: 100rpx;
+  height: 60rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1rpx solid #ddd;
+  border-left: none;
+  border-right: none;
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 规格参数样式 */
+.specification-section {
+  background-color: #fff;
+  padding: 24rpx;
+  margin-bottom: 10rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  color: #333;
+  margin-bottom: 20rpx;
+  font-weight: bold;
+}
+
+/* 键名样式 */
+.spec-key-title {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+  padding: 10rpx 0;
+}
+
+/* 分隔线 */
+.divider {
+  height: 1rpx;
+  background-color: #eee;
+  margin: 10rpx 0;
+}
+
+/* 键值网格布局 */
+.spec-values-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10rpx 0;
+}
+
+/* 键值项样式 */
+.spec-value-item {
+  width: 50%;
+  padding: 10rpx 0;
+  font-size: 28rpx;
+  color: #b4ababff;
+  box-sizing: border-box;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  text-align: center;
+  margin: 10rpx 0;
+  transition: all 0.3s;
+  font-weight: bold;
+}
+
+/* 选中状态样式 */
+.spec-value-item.selected {
+  color: #de0101ff;
+  border-color: #eb0606ff;
+  background-color: #f6ffed;
+}
+
+/* 左列 */
+.left-column {
+  padding-right: 10rpx;
+}
+
+/* 右列 */
+.right-column {
+  padding-left: 10rpx;
+}
+
+/* 规格明细样式 */
+.specifications-detail-section {
+  background-color: #fff;
+  padding: 24rpx;
+  margin-bottom: 10rpx;
+}
+
+.specifications-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.specification-detail-item {
+  width: 340rpx;
+  padding: 20rpx;
+  border: 2rpx solid #eee;
+  border-radius: 10rpx;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.specification-detail-item.selected {
+  border-color: #e64340;
+}
+
+.specification-combination {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.combination-item {
+  margin-right: 10rpx;
+}
+
+.specification-image-section {
+  width: 100%;
+  height: 200rpx;
+  margin-bottom: 16rpx;
+}
+
+.specification-image-section image {
+  width: 100%;
+  height: 100%;
+  border-radius: 8rpx;
+}
+
+.spec-price {
+  font-size: 28rpx;
+  color: #e64340;
+  font-weight: bold;
+}
+
+.default-tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #e64340;
+  color: #fff;
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 0 10rpx 0 10rpx;
+}
+
+/* 视频样式 - 旧的固定位置样式已被注释 */
+/*
+.video-section {
+  background-color: #fff;
+  padding: 24rpx;
+  margin-bottom: 10rpx;
+}
+
+.product-video {
+  width: 100%;
+  height: 400rpx;
+  background-color: #000;
+  border-radius: 10rpx;
+}
+*/
+
+/* 可拖拽的悬浮窗视频样式 */
+.floating-video-wrapper {
+  position: fixed;
+  width: 280rpx;
+  z-index: 998;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: move;
+  /* 添加触摸反馈 */
+  transition: transform 0.1s;
+}
+
+.floating-video-wrapper:active {
+  transform: scale(1.02);
+}
+
+.floating-video {
+  width: 280rpx;
+  height: 180rpx;
+  border-radius: 10rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.3);
+  background-color: #000;
+}
+
+.video-label {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #666;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 描述样式 */
+.description-section {
+  background-color: #fff;
+  padding: 24rpx;
+  margin-bottom: 10rpx;
+}
+
+.description-content {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 44rpx;
+}
+
+/* 售后服务样式 */
+.detail-images-section {
+  background-color: #fff;
+  padding: 0;
+}
+
+.detail-image {
+  width: 100%;
+  height: auto;
+  margin-bottom: 20rpx;
+  border-radius: 8rpx;
+}
+
+.detail-image:last-child {
+  margin-bottom: 0;
+}
+
+/* 地址显示区域样式 */
+.address-section {
+  margin-top: 20rpx;
+  background-color: #fff;
+  padding: 30rpx;
+}
+
+.address-content {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+}
+
+.address-name-phone {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.address-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.address-phone {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.address-detail {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.address-section {
+  position: relative;
+}
+
+.arrow-icon {
+  position: absolute;
+  right: 30rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 32rpx;
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.address-placeholder {
+  text-align: center;
+  padding: 40rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 售后服务样式 */
+.after-sales-section {
+  background-color: #fff;
+  padding: 20rpx;
+  margin-bottom: 120rpx; /* 为底部操作栏留出空间 */
+}
+
+.after-sales-content {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 底部操作栏样式 */
+.bottom-action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120rpx;
+  background-color: #fff;
+  display: flex;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 左侧三个按钮区域 */
+.tabbar-left {
+  flex: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background-color: #fff;
+}
+
+/* 每个图标按钮项 */
+.tabbar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10rpx 0;
+}
+
+/* 图标样式 */
+.tabbar-icon {
+  width: 44rpx;
+  height: 44rpx;
+  margin-bottom: 6rpx;
+}
+
+/* 图标文字样式 */
+.tabbar-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 右侧购买按钮区域 */
+.tabbar-right {
+  flex: 4;
+  display: flex;
+  height: 100%;
+}
+
+/* 单独购买按钮 */
+.buy-button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  color: #fff;
+  background-color: #ff9500;
+  position: relative;
+  padding: 10rpx 0;
+}
+
+/* price1价格样式 */
+.price1-text {
+  font-size: 24rpx;
+  color: #fff;
+  margin-top: 2rpx;
+}
+
+/* 拼团按钮 - 修改为深蓝色 */
+.group-buy-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1a73e8;
+  padding: 10rpx 0;
+}
+
+/* 拼团价格样式 */
+.group-text {
+  font-size: 30rpx;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* 为页面底部增加足够的padding，防止内容被固定的底部操作栏遮挡 */
+.page-content {
+  padding-bottom: 130rpx;
+}
+
+/* 支付子框架样式 */
+.payment-modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 20rpx 20rpx 20rpx;
+}
+
+.payment-modal-content {
+  background-color: #fff;
+  border-radius: 20rpx 20rpx 0 0;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.payment-header {
+  padding: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.seller-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.seller-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+
+.seller-details {
+  flex: 1;
+}
+
+.seller-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.seller-address {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.delivery-info {
+  display: flex;
+  align-items: center;
+}
+
+.delivery-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 12rpx;
+}
+
+.delivery-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.order-item {
+  display: flex;
+  padding: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.product-image {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 10rpx;
+  margin-right: 20rpx;
+}
+
+.order-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.price-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.limited-price {
+  font-size: 24rpx;
+  color: #e64340;
+  background-color: #fff2f2;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  margin-right: 12rpx;
+}
+
+.current-price {
+  font-size: 32rpx;
+  color: #e64340;
+  font-weight: bold;
+  margin-right: 12rpx;
+}
+
+.original-price {
+  font-size: 24rpx;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.selected-spec {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.quantity-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.payment-tip {
+  padding: 20rpx;
+  background-color: #f8f8f8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.payment-tip text {
+  font-size: 24rpx;
+  color: #333;
+}
+
+.close-btn {
+  font-size: 40rpx;
+  color: #999;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.payment-methods {
+  padding: 20rpx;
+}
+
+.payment-method {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.payment-method:last-child {
+  border-bottom: none;
+}
+
+.method-icon {
+  width: 50rpx;
+  height: 50rpx;
+  margin-right: 20rpx;
+}
+
+.method-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.select-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.payment-footer {
+  padding: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+}
+
+.total-amount {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.total-price {
+  font-size: 40rpx;
+  color: #e64340;
+  font-weight: bold;
+}
+
+.pay-now-btn {
+  background-color: #3c4faf;
+  color: #fff;
+  border: none;
+  border-radius: 40rpx;
+  padding: 20rpx 60rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.pay-now-btn::after {
+  border: none;
+}
+
+/* 遮罩层动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.payment-modal {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* 内容动画 */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.payment-modal-content {
+  animation: slideUp 0.3s ease-in-out;
+}

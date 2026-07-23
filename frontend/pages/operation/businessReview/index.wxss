@@ -1,0 +1,178 @@
+/* 商家审核页面样式 */
+.business-review-container {
+  padding: 0;
+  margin: 0;
+  background-color: #f7f7f7;
+  min-height: 100vh;
+}
+
+/* 标签页容器 */
+.tabs-container {
+  display: flex;
+  background-color: #fff;
+  padding: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+/* 标签 */
+.tab {
+  flex: 1;
+  padding: 20rpx 0;
+  text-align: center;
+  border-radius: 8rpx;
+}
+
+.tab.active {
+  background-color: #e6f7ff;
+}
+
+.tab-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.tab.active .tab-text {
+  color: #1890ff;
+  font-weight: bold;
+}
+
+/* 商家列表 */
+.business-list {
+  padding: 20rpx;
+  min-height: calc(100vh - 200rpx);
+}
+
+/* 商家项 */
+.business-item {
+  background-color: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+}
+
+.business-item.selected {
+  border: 2rpx solid #1890ff;
+  box-shadow: 0 4rpx 12rpx rgba(24, 144, 255, 0.2);
+}
+
+/* 商家信息 */
+.business-info {
+  display: flex;
+  align-items: center;
+}
+
+/* 商家头像 */
+.business-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+}
+
+/* 商家详情 */
+.business-details {
+  flex: 1;
+}
+
+/* 商家名称 */
+.business-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+/* 商家类型 */
+.business-type {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+/* 商家状态 */
+.business-status {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+}
+
+/* 分页标记样式 - 不可见但可被滚动到 */
+.pagination-marker {
+  height: 1rpx;
+  width: 100%;
+  background-color: transparent;
+  margin: 0;
+  padding: 0;
+  /* 确保元素可以被查询到但不影响视觉 */
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 加载中容器 */
+.loading-container {
+  min-height: 400rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+}
+
+/* 加载中内容 */
+.loading-content {
+  text-align: center;
+  background-color: #fff;
+  padding: 40rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 加载中文字 */
+.loading-text {
+  font-size: 32rpx;
+  color: #1890ff;
+  display: block;
+}
+
+/* 没有更多数据提示 */
+.no-more {
+  text-align: center;
+  padding: 40rpx 0;
+  color: #999;
+  font-size: 28rpx;
+  background-color: #fff;
+  border-radius: 12rpx;
+  margin-top: 20rpx;
+}
+
+/* 操作按钮容器 */
+.action-buttons {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  padding: 20rpx;
+  background-color: #fff;
+  border-top: 1rpx solid #eee;
+}
+
+/* 拒绝按钮 */
+.reject-btn {
+  flex: 1;
+  margin-right: 20rpx;
+  background-color: #fff;
+  color: #ff4d4f;
+  border: 1rpx solid #ff4d4f;
+}
+
+/* 通过按钮 */
+.approve-btn {
+  flex: 1;
+  margin-left: 20rpx;
+  background-color: #1890ff;
+  color: #fff;
+}

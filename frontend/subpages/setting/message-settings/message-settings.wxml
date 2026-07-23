@@ -1,0 +1,61 @@
+<!-- 消息设置页面 -->
+<view class="message-settings-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-left" bindtap="onBackTap">
+      <image src="/assets/icons/back.png" mode="aspectFill" lazy-load="true"></image>
+    </view>
+    <view class="header-title">消息接收设置</view>
+    <view class="header-right"></view>
+  </view>
+
+  <!-- 设置列表 -->
+  <view class="settings-list">
+    <view class="setting-item">
+      <view class="setting-item-left">
+        <text class="setting-text">订单通知</text>
+        <text class="setting-desc">接收订单状态变更、配送信息等通知</text>
+      </view>
+      <view class="setting-item-right">
+        <switch 
+          checked="{{messageSettings.receiveOrderMsg}}" 
+          bindchange="onOrderMsgSwitchChange" 
+          color="#3c4faf"
+        />
+      </view>
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-item-left">
+        <text class="setting-text">促销消息</text>
+        <text class="setting-desc">接收优惠活动、特价商品等信息</text>
+      </view>
+      <view class="setting-item-right">
+        <switch 
+          checked="{{messageSettings.receivePromoMsg}}" 
+          bindchange="onPromoMsgSwitchChange" 
+          color="#3c4faf"
+        />
+      </view>
+    </view>
+
+    <view class="setting-item">
+      <view class="setting-item-left">
+        <text class="setting-text">系统消息</text>
+        <text class="setting-desc">接收平台公告、版本更新等信息</text>
+      </view>
+      <view class="setting-item-right">
+        <switch 
+          checked="{{messageSettings.receiveSystemMsg}}" 
+          bindchange="onSystemMsgSwitchChange" 
+          color="#3c4faf"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="tips-section">
+    <text class="tips-text">提示：所有设置将保存并同步到您的账户</text>
+  </view>
+</view>

@@ -1,0 +1,145 @@
+<view class="container">
+
+  <!-- 固定头部：状态标签 + 排序方式 -->
+  <view class="fixed-header" catchtouchmove="onFixedHeaderTouchMove">
+    <!-- 状态标签 -->
+    <view class="status-tabs">
+      <view class="status-tab {{activeTab === 'hot' ? 'active' : ''}}" bindtap="switchTab" data-tab="hot">
+        <text class="status-text">热售中</text>
+      </view>
+      <view class="status-tab {{activeTab === 'editing' ? 'active' : ''}}" bindtap="switchTab" data-tab="editing">
+        <text class="status-text">修改中</text>
+      </view>
+      <view class="status-tab {{activeTab === 'review' ? 'active' : ''}}" bindtap="switchTab" data-tab="review">
+        <text class="status-text">审核中</text>
+      </view>
+    </view>
+
+    <!-- 排序方式 -->
+    <view class="sort-section">
+      <view class="sort-title" bindtap="showSortOptions">
+        <text>最近更新在上</text>
+        <text class="sort-arrow">▼</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 可滚动内容：商品列表 -->
+  <scroll-view class="scrollable-content" scroll-y="true" bindscrolltolower="onLoadMore">
+    <product-list
+      products="{{products}}"
+      loading="{{loading}}"
+      has-more="{{hasMore}}"
+      current-page="{{currentPage}}"
+      total-pages="{{totalPages}}"
+      show-management-actions="{{true}}"
+      bind:productclick="onProductTap"
+      bind:loadmore="onLoadMore"
+      bind:preload="onPreloadData"
+      bind:switchmainspec="switchMainSpec"
+      bind:updateinventory="updateInventory"
+      bind:offlineproduct="offlineProduct"
+      bind:deleteproduct="deleteProduct"
+    />
+  </scroll-view>
+  
+  <!-- 发布商品按钮 -->
+  <view class="publish-section" wx:if="{{showPublishButton}}">
+    <button class="publish-btn" bindtap="publishProduct">发布商品</button>
+  </view>
+
+  <!-- 子框架：主营规格切换结果展示 -->
+  <view class="switch-spec-overlay" wx:if="{{showSwitchSpecPanel}}">
+    <view class="switch-spec-panel" wx:if="{{switchSpecData && switchSpecData.length > 0}}">
+      <view class="panel-header">
+        <text>规格列表</text>
+        <text class="close-icon" bindtap="closeSwitchSpecPanel">关闭</text>
+      </view>
+      <scroll-view class="panel-body panel-scroll" scroll-y="true">
+        <view class="spec-list">
+          <block wx:for="{{switchSpecData}}" wx:key="id">
+            <view class="spec-item">
+              <view class="spec-col-left">
+                <image class="spec-image" mode="aspectFill" src="{{item.imageUrl}}" bindtap="onPreviewSpecImage" data-index="{{index}}" />
+              </view>
+              <view class="spec-col-middle">
+                <view class="two-col">
+                  <text class="spec-text half" wx:if="{{item.price || item.price === 0 || item.price === '0'}}">价格：{{item.price}}</text>
+                  <block wx:if="{{item.displayPairsFirst2 && item.displayPairsFirst2.length > 0}}">
+                    <text class="spec-text half">{{item.displayPairsFirst2[0].key}}：{{item.displayPairsFirst2[0].value}}</text>
+                  </block>
+                  <text class="spec-text half" wx:if="{{item.price1 || item.price1 === 0 || item.price1 === '0'}}">原价：{{item.price1}}</text>
+                  <block wx:if="{{item.displayPairsFirst2 && item.displayPairsFirst2.length > 1}}">
+                    <text class="spec-text half">{{item.displayPairsFirst2[1].key}}：{{item.displayPairsFirst2[1].value}}</text>
+                  </block>
+                  <text class="spec-text half" wx:if="{{item.hasInventory}}">库存：{{item.inventory}}</text>
+                  <block wx:for="{{item.displayPairsRest}}" wx:key="key">
+                    <text class="spec-text half">{{item.key}}：{{item.value}}</text>
+                  </block>
+                  <text class="spec-text full" wx:if="{{item.origin}}">产地：{{item.origin}}</text>
+                </view>
+                <view class="spec-row">
+                  <text class="spec-text" wx:if="{{item.transport}}">运输：{{item.transport}}</text>
+                  <view class="switch-inline">
+                    <text class="switch-label">设为主营</text>
+                    <switch checked="{{item.default}}" bindchange="onSwitchDefault" data-index="{{index}}" />
+                  </view>
+                </view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </scroll-view>
+      <view class="panel-footer">
+        <button class="submit-btn" bindtap="onSubmitDefaultSpec">提交</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 子框架：更改库存（与现有子框架完全一致的结构） -->
+  <view class="switch-spec-overlay" wx:if="{{showUpdateInventoryPanel}}">
+    <view class="switch-spec-panel" wx:if="{{updateInventoryData && updateInventoryData.length > 0}}">
+      <view class="panel-header">
+        <text>规格列表</text>
+        <text class="close-icon" bindtap="closeUpdateInventoryPanel">关闭</text>
+      </view>
+      <scroll-view class="panel-body panel-scroll" scroll-y="true">
+        <view class="spec-list">
+          <block wx:for="{{updateInventoryData}}" wx:key="id">
+            <view class="spec-item">
+              <view class="spec-col-left">
+                <image class="spec-image" mode="aspectFill" src="{{item.imageUrl}}" bindtap="onPreviewInventoryImage" data-index="{{index}}" />
+              </view>
+              <view class="spec-col-middle">
+                <view class="two-col">
+                  <text class="spec-text half" wx:if="{{item.price || item.price === 0 || item.price === '0'}}">价格：{{item.price}}</text>
+                  <block wx:if="{{item.displayPairsFirst2 && item.displayPairsFirst2.length > 0}}">
+                    <text class="spec-text half">{{item.displayPairsFirst2[0].key}}：{{item.displayPairsFirst2[0].value}}</text>
+                  </block>
+                  <text class="spec-text half" wx:if="{{item.price1 || item.price1 === 0 || item.price1 === '0'}}">原价：{{item.price1}}</text>
+                  <block wx:if="{{item.displayPairsFirst2 && item.displayPairsFirst2.length > 1}}">
+                    <text class="spec-text half">{{item.displayPairsFirst2[1].key}}：{{item.displayPairsFirst2[1].value}}</text>
+                  </block>
+                  <text class="spec-text half" wx:if="{{item.hasInventory}}">库存：{{item.inventory}}</text>
+                  <block wx:for="{{item.displayPairsRest}}" wx:key="key">
+                    <text class="spec-text half">{{item.key}}：{{item.value}}</text>
+                  </block>
+                  <text class="spec-text full" wx:if="{{item.origin}}">产地：{{item.origin}}</text>
+                </view>
+                <view class="spec-row">
+                  <text class="spec-text" wx:if="{{item.transport}}">运输：{{item.transport}}</text>
+                </view>
+                <view class="inventory-row">
+                  <input class="inventory-input" type="number" bindinput="onInventoryInput" data-index="{{index}}" value="{{item.inventory}}" />
+                </view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </scroll-view>
+      <view class="panel-footer">
+        <button class="submit-btn" bindtap="onSubmitInventory">提交</button>
+      </view>
+    </view>
+  </view>
+</view>

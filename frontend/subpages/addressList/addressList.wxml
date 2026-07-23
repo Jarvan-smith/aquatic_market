@@ -1,0 +1,98 @@
+<!-- 地址库页面 -->
+<view class="container">
+
+  <!-- 标签切换 -->
+  <view class="tab-container">
+    <view class="tab {{activeTab === 'receiving' ? 'active' : ''}}" bindtap="switchTab" data-tab="receiving">
+      收货地址
+    </view>
+    <view class="tab {{activeTab === 'shipping' ? 'active' : ''}}" bindtap="switchTab" data-tab="shipping">
+      发货地址
+    </view>
+  </view>
+
+  <!-- 地址列表 -->
+  <view class="address-list">
+    <!-- 收货地址列表 -->
+    <block wx:if="{{activeTab === 'receiving'}}">
+      <block wx:if="{{receivingAddresses.length > 0}}">
+        <view wx:for="{{receivingAddresses}}" wx:key="id" class="address-item">
+          <view class="address-header">
+            <view class="contact-info">
+              <text class="name">{{item.fullName}}</text>
+              <text class="phone">{{item.phoneNumber}}</text>
+            </view>
+            <view class="delete-btn" bindtap="deleteAddress" data-id="{{item.id}}">
+              <text>×</text>
+            </view>
+          </view>
+          <view class="address-detail">
+            <text class="address-text">{{item.province}}{{item.city}}{{item.district}}{{item.addressDetail}}</text>
+          </view>
+          <view class="address-footer">
+            <view wx:if="{{item.isDefault}}" class="default-tag">
+              <text class="default-icon">✓</text>
+              <text class="default-text">已设默认</text>
+            </view>
+            <view wx:else class="default-radio" bindtap="setDefault" data-id="{{item.id}}">
+              <view class="radio"></view>
+              <text class="default-text">默认</text>
+            </view>
+            <view class="edit-btn" bindtap="editAddress" data-id="{{item.id}}">
+              修改
+            </view>
+            <!-- 使用按钮，仅在从商品详情页跳转过来时显示 -->
+            <view class="use-btn" bindtap="useAddress" data-address="{{item}}" wx:if="{{fromProductDetail}}">
+              使用
+            </view>
+          </view>
+        </view>
+      </block>
+      <view wx:else class="empty-address">
+        <text>暂无收货地址</text>
+      </view>
+    </block>
+    
+    <!-- 发货地址列表 -->
+    <block wx:elif="{{activeTab === 'shipping'}}">
+      <block wx:if="{{shippingAddresses.length > 0}}">
+        <view wx:for="{{shippingAddresses}}" wx:key="id" class="address-item">
+          <view class="address-header">
+            <view class="contact-info">
+              <text class="name">{{item.fullName}}</text>
+              <text class="phone">{{item.phoneNumber}}</text>
+            </view>
+            <view class="delete-btn" bindtap="deleteAddress" data-id="{{item.id}}">
+              <text>×</text>
+            </view>
+          </view>
+          <view class="address-detail">
+            <text class="address-text">{{item.province}}{{item.city}}{{item.district}}{{item.addressDetail}}</text>
+          </view>
+          <view class="address-footer">
+            <view wx:if="{{item.isDefault}}" class="default-tag">
+              <text class="default-icon">✓</text>
+              <text class="default-text">已设默认</text>
+            </view>
+            <view wx:else class="default-radio" bindtap="setDefault" data-id="{{item.id}}">
+              <view class="radio"></view>
+              <text class="default-text">默认</text>
+            </view>
+            <view class="edit-btn" bindtap="editAddress" data-id="{{item.id}}">
+              修改
+            </view>
+          </view>
+        </view>
+      </block>
+      <view wx:else class="empty-address">
+        <text>暂无发货地址</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 添加地址按钮 -->
+  <view class="add-address-btn" bindtap="addAddress">
+    <text class="add-icon">+</text>
+    <text class="add-text">添加地址</text>
+  </view>
+</view>

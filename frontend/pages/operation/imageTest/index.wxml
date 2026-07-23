@@ -1,0 +1,31 @@
+<!-- pages/operation/imageTest/index.wxml -->
+<view class="container">
+  <view class="header">
+    <view class="title">图片显示测试页面</view>
+    <view class="header-buttons">
+      <button class="refresh-btn" bindtap="refreshImages">刷新图片</button>
+      <button class="batch-audit-btn" bindtap="batchApproveTestProducts">批量通过测试商品</button>
+    </view>
+  </view>
+  
+  <view class="info-section">
+    <text class="info-text">当前app.globalData.images中共有 {{decodedImages.length}} 张图片</text>
+    <text class="hint-text">点击图片可查看大图</text>
+  </view>
+  
+  <view class="images-container">
+    <block wx:if="{{decodedImages.length > 0}}">
+      <view class="image-item" wx:for="{{decodedImages}}" wx:key="key">
+        <view class="image-wrapper" bindtap="previewImage" data-index="{{index}}">
+          <image class="display-image" src="{{item.src}}" mode="aspectFit"></image>
+        </view>
+        <view class="image-key">键名: {{item.key}}</view>
+      </view>
+    </block>
+    
+    <view class="empty-state" wx:else>
+      <text class="empty-text">暂无图片数据</text>
+      <text class="empty-hint">请先在商品编辑页面选择图片</text>
+    </view>
+  </view>
+</view>

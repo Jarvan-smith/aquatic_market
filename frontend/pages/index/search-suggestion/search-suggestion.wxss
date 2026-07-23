@@ -1,0 +1,185 @@
+/* 搜索建议页面样式 - 使用小程序标准样式 */
+.search-container {
+  background-color: #f7f7f7;
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* 页面头部 - 与设置页面样式一致 */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 90rpx;
+  background-color: #ffffff;
+  padding: 0 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.header-left {
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-left image {
+  width: 24rpx;
+  height: 44rpx;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.header-right {
+  width: auto;
+}
+
+.search-btn {
+  font-size: 28rpx;
+  color: #3c4faf;
+  background-color: transparent;
+  line-height: 1;
+  padding: 0;
+  margin: 0;
+  white-space: nowrap;
+  min-width: 60rpx;
+  text-align: center;
+}
+
+/* 搜索输入区域 */
+.search-input-section {
+  background-color: #ffffff;
+  padding: 30rpx;
+  margin-top: 90rpx;
+  margin-bottom: 20rpx;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  background-color: #f5f5f5;
+  border-radius: 24rpx;
+  padding: 0 20rpx;
+  height: 72rpx;
+}
+
+.search-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 12rpx;
+}
+
+.search-input {
+  flex: 1;
+  height: 72rpx;
+  font-size: 28rpx;
+  color: #333;
+  background: none;
+  margin-right: 12rpx;
+}
+
+/* 最近搜索区域 - 使用小程序标准列表样式 */
+.recent-searches-section {
+  background-color: #ffffff;
+  margin-bottom: 20rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.section-title {
+  font-size: 32rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+.clear-all-btn {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.recent-search-list {
+  padding: 0 30rpx;
+}
+
+.recent-search-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.recent-search-item:last-child {
+  border-bottom: none;
+}
+
+.search-keyword {
+  font-size: 30rpx;
+  color: #666666;
+  flex: 1;
+}
+
+.delete-icon {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+/* 空状态提示 */
+.empty-state {
+  background-color: #ffffff;
+  padding: 60rpx 30rpx;
+  text-align: center;
+}
+
+.empty-state text {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.recent-search-item:last-child {
+  border-bottom: none;
+}
+
+.search-keyword {
+  font-size: 30rpx;
+  color: #333;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.delete-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-left: 20rpx;
+}
+
+/* 空状态样式 */
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60rpx 0;
+  color: #999;
+  font-size: 28rpx;
+  background-color: #fff;
+  border-radius: 8rpx;
+  margin-top: 20rpx;
+}

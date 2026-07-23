@@ -1,0 +1,178 @@
+<view class="container">
+  <!-- 商品信息表单 -->
+  <form bindsubmit="onSubmit">
+    <!-- 商品名称 -->
+    <view class="form-item">
+      <view class="form-label">商品名:</view>
+      <view class="input-with-button">
+        <input class="form-input" placeholder="请输入商品名" value="{{productName}}" bindinput="onProductNameInput" />
+        <button class="check-name-btn" bindtap="checkProductName" size="mini" type="primary">检查重名</button>
+      </view>
+    </view>
+
+    <!-- 产品类型 -->
+    <view class="form-item">
+      <view class="form-label">类型:</view>
+      <view class="type-pickers">
+        <!-- 第一个单选框：商品详情类型 -->
+        <picker class="form-picker detail-type-picker" bindchange="onDetailTypeChange" value="{{detailTypeIndex}}" range="{{detailTypes}}">
+          <view class="picker-content">{{detailType}}</view>
+        </picker>
+        <!-- 第二个单选框：原有商品类型 -->
+        <picker class="form-picker" bindchange="onProductTypeChange" value="{{productTypeIndex}}" range="{{productTypes}}">
+          <view class="picker-content">{{productType}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 规格标签和值 -->
+    <view class="form-section">
+      <view class="section-title">规格:</view>
+      <block wx:for="{{labKeys}}" wx:key="*this">
+        <view class="specification-group">
+          <view class="specification-label-row">
+            <view class="specification-label">{{item}}</view>
+            <view class="label-actions">
+                <view class="specification-values">
+                  <block wx:for="{{middle_lab[item]}}" wx:for-item="value" wx:key="index">
+                    <view class="value-tag">
+                      <text>{{value}}</text>
+                      <view class="delete-value" bindtap="onDeleteSpecificationValue" data-label="{{item}}" data-index="{{index}}">×</view>
+                    </view>
+                  </block>
+                  <block wx:if="{{middle_lab[item].length < 8}}">
+                    <view class="add-value-container">
+                      <input class="add-value-input" placeholder="点击输入" bindinput="onSpecificationValueInput" value="{{inputValues[item] || ''}}" data-label="{{item}}" />
+                      <button class="add-value-btn" size="mini" bindtap="onAddSpecificationValue" data-label="{{item}}">添加</button>
+                    </view>
+                  </block>
+              </view>
+              <view class="delete-label" bindtap="onDeleteSpecificationLabel" data-label="{{item}}">删除</view>
+            </view>
+          </view>
+        </view>
+      </block>
+      <block wx:if="{{labKeys.length < 5}}">
+        <button class="add-specification-btn" bindtap="onAddSpecificationLabel">添加标签，最多5</button>
+      </block>
+    </view>
+
+    <!-- 规格明细 -->
+    <view class="form-section">
+      <view class="section-title">规格明细:</view>
+      <view class="section-text">▲请上传宽高比9:7的图片，其他尺寸将被拉伸</view>
+      <block wx:for="{{specifications}}" wx:key="index">
+        <view class="specification-detail">
+          <!-- 规格组合显示 -->
+          <view class="specification-combination">
+            <text class="combination-label">规格组合：</text>
+            <!-- 动态显示所有规格标签的组合 -->
+            <block wx:for="{{labKeys}}" wx:for-item="labelKey" wx:key="*this">
+              <text wx:if="{{item[labelKey]}}" class="combination-item">{{labelKey}}:{{item[labelKey]}}</text>
+            </block>
+          </view>
+          
+          <!-- 规格图片 -->
+          <view class="specification-image-section">
+            <block wx:if="{{item.temfileUrl}}">
+              <view style="position: relative; display: inline-block;">
+                <image class="specification-image" src="{{item.temfileUrl}}" mode="aspectFit" bindtap="onPreviewImage" data-image="{{item.temfileUrl}}" />
+                <view style="position: absolute; top: -10rpx; right: -10rpx; width: 40rpx; height: 40rpx; border-radius: 50%; background-color: rgba(0, 0, 0, 0.6); color: white; font-size: 36rpx; display: flex; align-items: center; justify-content: center; z-index: 10;" bindtap="onDeleteSpecificationImage" data-index="{{index}}">×</view>
+              </view>
+            </block>
+            <view class="add-image-btn" wx:else bindtap="onAddSpecificationImage" data-index="{{index}}">+ 添加图片</view>
+          </view>
+          
+          <!-- 价格输入 -->
+          <view class="price-section">
+            <text>价格</text>
+            <input class="price-input" type="digit" placeholder="0.00" value="{{item.price}}" bindinput="onPriceInput" data-index="{{index}}" />
+          </view>
+          
+          <!-- 原价输入 -->
+          <view class="price-section">
+            <text>原价</text>
+            <input class="price-input" type="digit" placeholder="0.00" value="{{item.price1}}" bindinput="onprice1Input" data-index="{{index}}" />
+          </view>
+          
+          <!-- 库存输入 -->
+          <view class="price-section">
+            <text>库存</text>
+            <input class="price-input" type="number" placeholder="0" value="{{item.inventory}}" bindinput="onInventoryInput" data-index="{{index}}" />
+            <text class="unit">个</text>
+          </view>
+          
+          <!-- 设为主营规格 -->
+          <view class="default-section">
+            <text>设为主营</text>
+            <switch checked="{{item.default}}" bindchange="onSetdefault" data-index="{{index}}" />
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 售后期限 -->
+    <view class="form-item">
+      <view class="form-label">售后期限</view>
+      <input class="form-input" type="number" placeholder="0" value="{{afterSalesDays}}" bindinput="onAfterSalesDaysInput" />
+      <text class="unit">天</text>
+    </view>
+
+    <!-- 商品视频 -->
+    <view class="form-section">
+      <view class="section-title">商品视频</view>
+      <view class="video-section">
+        <block wx:if="{{videoUrl}}">
+          <view class="video-item">
+            <video class="product-video" src="{{videoUrl}}" controls></video>
+            <view class="delete-video" bindtap="onDeleteVideo">×</view>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="add-video-item" bindtap="onAddVideo">
+            <text>+ 添加视频</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 详情图片 -->
+  <view class="form-section">
+    <view class="section-title">详情图片</view>
+    <view class="section-text">▲请上传宽高比9:7的图片，其他尺寸将被拉伸</view>
+    <view class="image-grid">
+      <block wx:for="{{sortedDetailImageKeys}}" wx:key="*this">
+        <view class="image-item">
+          <image src="{{detailImages[item].url}}" mode="aspectFit" bindtap="onPreviewImage" data-image="{{detailImages[item].url}}" />
+          <view class="delete-image" bindtap="onDeleteDetailImage" data-key="{{item}}">×</view>
+        </view>
+      </block>
+      <block wx:if="{{sortedDetailImageKeys.length < 20}}">
+        <view class="add-image-item" bindtap="onAddDetailImage">
+          <text>+ 添加图片，最多20张</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+    <!-- 说明 -->
+    <view class="form-item">
+      <view class="form-label">说明</view>
+      <textarea class="form-textarea" placeholder="请输入商品说明" value="{{description}}" bindinput="onDescriptionInput" maxlength="254" />
+      <view class="char-count">{{description.length}}/254</view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons" style="padding: 0 20rpx;">
+      <!-- 审核/通过/不通过按钮：仅运维角色显示 -->
+      <view wx:if="{{showAuditButtons}}" style="display:block;overflow:hidden;margin-top:20rpx;padding:0;width:calc(100% + 40rpx);margin-left:-20rpx;margin-right:-20rpx;">
+        <button class="action-button-pass" type="primary" bindtap="onPass" style="float:left;width:calc(50% - 10rpx);">通过</button>
+        <button class="action-button-reject" type="warn" bindtap="onReject" style="float:right;width:calc(50% - 10rpx);">不通过</button>
+      </view>
+      <!-- 预览按钮：非运维角色显示 -->
+      <view wx:else style="display:block;overflow:hidden;margin-top:20rpx;padding:0;width:calc(100% + 40rpx);margin-left:-20rpx;margin-right:-20rpx;">
+        <button class="preview-btn" type="primary" bindtap="onPreview" style="width:100%;">预览</button>
+      </view>
+    </view>
+  </form>
+</view>

@@ -1,0 +1,50 @@
+<view class="orders-page">
+  <!-- 状态切换栏 -->
+  <view class="status-tabs">
+    <block wx:for="{{statusList}}" wx:key="index">
+      <view class="tab-item {{currentStatus === item ? 'active' : ''}}" bindtap="onStatusChange" data-status="{{item}}">
+        <text class="tab-text">{{item}}</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="orders-list">
+    <!-- 待付款状态提示 -->
+    <view class="payment-tip" wx:if="{{currentStatus === '待付款'}}">
+      <text class="payment-tip-text">待付款订单只保留24小时</text>
+    </view>
+    
+    <block wx:if="{{orders.length > 0}}">
+      <order-card 
+        wx:for="{{orders}}" 
+        wx:key="orderId" 
+        order="{{item}}" 
+        bind:orderclick="onOrderClick"
+        bind:confirmreceipt="onConfirmReceipt"
+        bind:viewlogistics="onViewLogistics"
+        bind:applyrefund="onApplyRefund"
+        bind:againgroup="onAgainGroup"
+        bind:reviewreward="onReviewReward"
+        bind:moreactions="onMoreActions"
+      />
+    </block>
+    
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{orders.length === 0 && !loading}}">
+      <image class="empty-image" src="../../assets/icons/empty-orders.svg" mode="aspectFit"></image>
+      <text class="empty-text">暂无订单</text>
+    </view>
+    
+    <!-- 加载中 -->
+    <view class="loading-state" wx:if="{{loading && orders.length > 0}}">
+      <view class="custom-loading"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+    
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{!hasMore && orders.length > 0}}">
+      <text class="load-more-text">没有更多订单了</text>
+    </view>
+  </view>
+</view>

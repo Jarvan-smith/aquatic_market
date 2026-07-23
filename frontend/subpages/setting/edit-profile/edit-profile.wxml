@@ -1,0 +1,38 @@
+<!-- 头像和昵称修改页面 -->
+<view class="edit-profile-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-left"></view>
+    <view class="header-title">编辑资料</view>
+    <view class="header-right" bindtap="saveChanges">
+      <text class="save-text">{{isModified ? '保存' : ''}}</text>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content-container">
+    <!-- 头像上传区域 -->
+    <view class="avatar-section">
+      <text class="section-title">头像</text>
+      <view class="avatar-upload">
+        <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+          <image class="avatar-img" src="{{tempAvatarPath || avatarUrl || '/assets/icons/default-avatar.png'}}" mode="aspectFill" lazy-load="true"></image>
+        </button>
+        <text class="avatar-tip">点击更换头像</text>
+      </view>
+    </view>
+
+    <!-- 昵称输入区域 -->
+    <view class="nickname-section">
+      <text class="section-title">昵称</text>
+      <view class="nickname-input-container">
+        <input class="nickname-input" type="nickname" placeholder="请输入昵称" value="{{nickName}}" bindinput="onNicknameInput" maxlength="12"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="tips-container">
+    <text class="tips-text">昵称最多12个字符，头像支持JPG、PNG格式</text>
+  </view>
+</view>

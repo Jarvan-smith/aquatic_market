@@ -1,0 +1,52 @@
+<!-- 运维页面 -->
+<view class="operation-container">
+  <!-- 标题区域 -->
+  <view class="header">
+    <text class="title">运维</text>
+  </view>
+  
+  <!-- 功能图标区域 -->
+  <view class="functions-grid">
+    <view class="function-item" bindtap="onBusinessReview">
+      <view class="icon-container">
+        <image class="icon-image" src="/assets/icons/settlementReview.png" mode="aspectFit"></image>
+      </view>
+      <text class="function-name">商家管理</text>
+    </view>
+    
+    <view class="function-item" bindtap="onProductReview">
+      <view class="icon-container">
+        <image class="icon-image" src="/assets/icons/productReview.png" mode="aspectFit"></image>
+      </view>
+      <text class="function-name">商品审核</text>
+    </view>
+    
+    <view class="function-item" bindtap="onLogQuery">
+      <view class="icon-container">
+        <image class="icon-image" src="/assets/icons/logQuery.png" mode="aspectFit"></image>
+      </view>
+      <text class="function-name">日志查询</text>
+    </view>
+    
+    <view class="function-item" bindtap="onOrderDispute">
+      <view class="icon-container">
+        <image class="icon-image" src="/assets/icons/orderDispute.png" mode="aspectFit"></image>
+      </view>
+      <text class="function-name">订单纠纷</text>
+    </view>
+    
+    <view class="function-item" bindtap="onDataAlert">
+      <view class="icon-container">
+        <image class="icon-image" src="/assets/icons/dataWarning.png" mode="aspectFit"></image>
+      </view>
+      <text class="function-name">数据预警</text>
+    </view>
+    
+    <view class="function-item" bindtap="onImageTest">
+      <view class="icon-container">
+        <image class="icon-image" src="/assets/icons/productReview.png" mode="aspectFit"></image>
+      </view>
+      <text class="function-name">图片测试</text>
+    </view>
+  </view>
+</view>

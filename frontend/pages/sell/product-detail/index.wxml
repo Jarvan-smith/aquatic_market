@@ -1,0 +1,246 @@
+<!-- 商品详情页面 -->
+<view class="product-detail-container">
+  <!-- 页面内容容器 -->
+  <view class="page-content">
+
+  <!-- 商品图片轮播 -->
+  <view class="image-carousel">
+    <view class="ratio-9-7-box">
+      <swiper class="ratio-fill-swiper" indicator-dots>
+        <block wx:for="{{carouselImages}}" wx:key="index">
+          <swiper-item>
+            <image class="ratio-9-7-img" src="{{item}}" mode="scaleToFill" bindtap="previewImage" data-index="{{index}}" data-source="carousel" />
+          </swiper-item>
+        </block>
+      </swiper>
+    </view>
+  </view>
+
+  <!-- 商品基本信息 -->
+  <view class="product-info">
+    <view class="product-name">{{productName || '商品名称'}}</view>
+    <view class="product-price">
+      <text class="price-symbol">¥</text>
+      <text class="price-value">{{currentPrice}}</text>
+      <text wx:if="{{quantity > 1}}" class="price-note">(单价:¥{{unitPrice}} × {{quantity}})</text>
+    </view>
+    <view class="product-price1">
+      <text class="price1-label">原价:</text>
+      <text class="price1-symbol">¥</text>
+      <text class="price1-value">{{price1}}</text>
+      <text wx:if="{{quantity > 1}}" class="price-note">(单价:¥{{unitPrice1}} × {{quantity}})</text>
+    </view>
+    <view class="product-type">类型: {{detailType || ''}} {{productType || '未设置'}}</view>
+    <!-- 数量选择 -->
+    <view class="quantity-section">
+      <text class="quantity-label">数量:</text>
+      <view class="quantity-control">
+        <view class="quantity-btn" bindtap="decreaseQuantity" data-quantity="{{quantity || 1}}">
+          <text class="quantity-btn-text">-</text>
+        </view>
+        <view class="quantity-input">
+          <text>{{quantity || 1}}</text>
+        </view>
+        <view class="quantity-btn" bindtap="increaseQuantity" data-quantity="{{quantity || 1}}">
+          <text class="quantity-btn-text">+</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 规格参数 -->
+  <view class="specification-section">
+    <view class="section-title">规格参数</view>
+    <block wx:for="{{middleLabArray}}" wx:for-index="keyIndex" wx:key="key">
+      <!-- 键名和可选项 -->
+      <view class="spec-row">
+        <view class="spec-key">{{item.key}}</view>
+        <view class="spec-values" style="display: flex; flex-wrap: wrap; justify-content: flex-start;">
+          <!-- 显示所有规格值供选择 -->
+          <block wx:for="{{item.values}}" wx:for-item="valueItem" wx:for-index="valueIndex" wx:key="valueIndex">
+            <view class="spec-value-item {{selectedValues[item.key] === valueItem ? 'selected' : ''}}" 
+                  bindtap="selectSpecification" 
+                  data-key="{{item.key}}" 
+                  data-value="{{valueItem}}"
+                  style="width: 48%; margin-right: 2%; margin-bottom: 20rpx; padding: 8rpx 20rpx; border-radius: 16rpx; background-color: #f0f0f0; border: 1rpx solid #ddd; box-sizing: border-box;">
+              {{valueItem}}
+            </view>
+          </block>
+        </view>
+      </view>
+      <view class="divider"></view>
+    </block>
+  </view>
+
+  <!-- 可拖拽的商品视频悬浮窗 -->
+  <view 
+    class="floating-video-wrapper" 
+    wx:if="{{videoUrl}}"
+    style="left:{{videoPosition.left}}px; top:{{videoPosition.top}}px;"
+    bindtouchstart="onVideoTouchStart"
+    bindtouchmove="onVideoTouchMove"
+    catchtap="onVideoClick"
+  >
+    <video 
+      class="floating-video"
+      src="{{videoUrl}}"
+      controls
+      loop
+      show-center-play-btn
+      object-fit="contain"
+    ></video>
+    <view class="video-label">商品视频</view>
+  </view>
+
+  <!-- 地址显示 -->
+  <view class="address-section" bindtap="onAddressTap">
+    <view class="section-title">收货地址</view>
+    <view class="address-content" wx:if="{{defaultAddress}}">
+      <view class="address-info">
+        <view class="address-name-phone">
+          <text class="address-name">{{defaultAddress.fullName}}</text>
+          <text class="address-phone">{{defaultAddress.phoneNum}}</text>
+        </view>
+        <view class="address-detail">
+          <text>{{defaultAddress.district}} {{defaultAddress.addressDetail}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="address-content" wx:else>
+      <view class="address-placeholder">
+        <text>暂无默认收货地址</text>
+      </view>
+    </view>
+    <!-- 右箭头指示器 -->
+    <view class="arrow-icon">
+      <text>></text>
+    </view>
+  </view>
+
+  <!-- 商品详情图片 -->
+   <view class="detail-images-section" wx:if="{{totalImages > 0 || !hasProductId}}">
+     <view class="section-title">详情图片</view>
+     <view style="overflow: hidden;">
+       <!-- 循环显示已加载的图片，按sortindex(从0开始)顺序 -->
+       <block wx:for="{{currentImageKey}}" wx:for-item="index" wx:key="index">
+         <view class="ratio-9-7-box">
+           <image class="ratio-9-7-img" src="{{detailImages[index+''].url}}" mode="scaleToFill" bindtap="previewImage" data-key="{{index}}" data-source="detail" />
+         </view>
+       </block>
+     </view>
+
+   </view>
+
+  <!-- 商品说明 -->
+  <view class="description-section">
+    <view class="section-title">商品说明</view>
+    <view class="description-content">{{description || '暂无说明'}}</view>
+  </view>
+
+  <!-- 售后 -->
+  <view class="after-sales-section">
+    <view class="section-title">售后</view>
+    <view class="after-sales-content">售后期限：{{afterSalesDays}}天</view>
+  </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <!-- 当create或changed为true时，只显示提交按钮 -->
+  <view class="bottom-action-bar" wx:if="{{create || changed}}">
+    <view style="width: 100%; display: flex; justify-content: center; align-items: center; height: 100%; padding: 0 20rpx;">
+      <button type="primary" bindtap="onSubmitTap" style="width: 100%; height: 80rpx; line-height: 80rpx; font-size: 32rpx; background-color: #3c4faf; color: white; border-radius: 40rpx; border: none; margin: 0;">提交</button>
+    </view>
+  </view>
+  
+  <!-- 当未预览（create与changed都不为true）时，保持现有操作栏 -->
+  <view class="bottom-action-bar" wx:else>
+    <view class="tabbar-left">
+      <view class="tabbar-item" bindtap="onShopTap">
+        <image class="tabbar-icon" src="/assets/icons/sell-active.png" mode="aspectFit"></image>
+        <text class="tabbar-text">店铺</text>
+      </view>
+      <view class="tabbar-item" bindtap="onFavoriteTap">
+        <image class="tabbar-icon" src="/assets/icons/collection.png" mode="aspectFit"></image>
+        <text class="tabbar-text">收藏</text>
+      </view>
+      <view class="tabbar-item" bindtap="onServiceTap">
+        <image class="tabbar-icon" src="/assets/icons/message-active.png" mode="aspectFit"></image>
+        <text class="tabbar-text">客服</text>
+      </view>
+    </view>
+    <view class="tabbar-right">
+      <view class="buy-button" bindtap="onBuyNowTap">
+        <text>原价购买</text>
+        <text class="price1-text">¥{{price1}}</text>
+      </view>
+      <view class="group-buy-button" bindtap="onGroupBuyTap">
+        <text class="group-text">拼团</text>
+        <text class="group-text">¥{{currentPrice}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 支付子框架 -->
+  <view class="payment-modal" wx:if="{{showPaymentModal}}">
+    <view class="payment-modal-content">
+      <!-- 头部信息 -->
+      <view class="payment-header">
+        <view class="seller-info">
+          <image class="seller-avatar" src="/assets/icons/seller-avatar.svg" mode="aspectFit"></image>
+          <view class="seller-details">
+            <view class="seller-name">7天无理由退货</view>
+          </view>
+        </view>
+        <view class="delivery-info">
+          <image class="delivery-icon" src="/assets/icons/delivery.svg" mode="aspectFit"></image>
+          <text class="delivery-time">10:03:10 内下单，预计14小时内发货</text>
+        </view>
+      </view>
+      
+      <!-- 订单商品信息 -->
+      <view class="order-item">
+        <image class="product-image" src="{{orderProductImage}}" mode="aspectFit"></image>
+        <view class="order-details">
+          <view class="product-info">
+            <view class="price-info">
+              <text class="limited-price">限量低价</text>
+              <text class="current-price">¥{{currentPrice}}</text>
+              <text class="original-price">¥{{price1}}</text>
+            </view>
+            <view class="selected-spec">已选：{{selectedSpecifications}}</view>
+          </view>
+          <view class="quantity-control">
+            <text class="quantity-text">数量：{{quantity}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 支付提示 -->
+      <view class="payment-tip">
+        <text>订单待支付，请在 1 天 内支付</text>
+        <view class="close-btn" bindtap="closePaymentModal">×</view>
+      </view>
+      
+      <!-- 支付方式选择 -->
+      <view class="payment-methods">
+        <view class="payment-method" bindtap="selectPaymentMethod" data-method="wallet">
+          <text class="method-name">钱包支付</text>
+          <image class="select-icon" src="/assets/icons/selected.svg" mode="aspectFit" wx:if="{{selectedPaymentMethod === 'wallet'}}"></image>
+        </view>
+        <view class="payment-method" bindtap="selectPaymentMethod" data-method="wechat">
+          <text class="method-name">微信支付</text>
+          <image class="select-icon" src="/assets/icons/selected.svg" mode="aspectFit" wx:if="{{selectedPaymentMethod === 'wechat'}}"></image>
+        </view>
+      </view>
+      
+      <!-- 支付按钮 -->
+      <view class="payment-footer">
+        <view class="total-amount">
+          <text>合计：</text>
+          <text class="total-price">¥{{orderAmount}}</text>
+        </view>
+        <button class="pay-now-btn" bindtap="onPayNow">立即支付 ¥{{orderAmount}}</button>
+      </view>
+    </view>
+  </view>
+</view>

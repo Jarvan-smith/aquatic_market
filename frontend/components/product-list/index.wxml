@@ -1,0 +1,56 @@
+<view class="product-list">
+  <!-- 商品列表 -->
+  <view class="products-container">
+    <block wx:for="{{displayProducts}}" wx:key="id">
+      <view class="{{item._placeholder ? 'product-item placeholder' : 'product-item'}}" bindtap="onProductClick" data-id="{{item.id}}">
+        <!-- 商品图片 -->
+        <view class="product-image">
+          <image class="product-image-tag" src="{{item.displayImage || '../../assets/icons/default-product.png'}}" mode="aspectFit"></image>
+        </view>
+        
+        <!-- 商品信息 -->
+        <view class="product-info">
+          <view class="product-name">{{item.productName || '商品名称'}}</view>
+          
+          <!-- 价格与销量 -->
+          <view class="product-price">
+            <text class="price-symbol">¥</text>
+            <text class="price-value">{{item.price || '0.00'}}</text>
+            <text class="product-sales-inline" wx:if="{{item.salesVolume !== undefined}}">销量 {{item.salesVolume}}</text>
+          </view>
+        </view>
+
+        <!-- 首页优惠信息条 -->
+        <view class="deal-bar" wx:if="{{showDealBar}}">
+          <view class="coupon">券后<text class="coupon-price">¥{{item.couponPrice || item.price || '0.00'}}</text></view>
+          <view class="sold">已抢{{item.salesVolume || 0}}件</view>
+        </view>
+
+        <!-- 管理操作按钮：放置在卡片底部 -->
+        <view wx:if="{{showManagementActions}}" class="product-actions">
+          <button class="action-btn" catchtap="onSwitchMainSpec" data-id="{{item.id}}" wx:if="{{item.status === 'hot'}}">切换主营</button>
+          <button class="action-btn" catchtap="onUpdateInventory" data-id="{{item.id}}" wx:if="{{item.status === 'hot'}}">更改库存</button>
+          <button class="action-btn warn" catchtap="onOfflineProduct" data-id="{{item.id}}" wx:if="{{item.status === 'hot'}}">下架</button>
+          <!-- 修改中标签页显示删除按钮 -->
+          <button class="action-btn warn" catchtap="onDeleteProduct" data-id="{{item.id}}" wx:if="{{item.status === 'editing'}}">删除</button>
+        </view>
+      </view>
+    </block>
+  </view>
+  
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{products.length === 0 && !loading}}">
+    <text class="empty-text">暂无商品数据</text>
+  </view>
+  
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{loading}}">
+    <view class="custom-loading"></view>
+    <text>加载中...</text>
+  </view>
+  
+  <!-- 没有更多数据 -->
+  <view class="no-more" wx:if="{{!hasMore && products.length > 0 && !loading}}">
+    <text>没有更多数据了</text>
+  </view>
+</view>

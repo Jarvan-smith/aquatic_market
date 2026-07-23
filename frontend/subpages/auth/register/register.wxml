@@ -1,0 +1,37 @@
+<!-- 用户注册页面 -->
+<view class="register-container">
+  <!-- 头像上传区域 -->
+  <view class="avatar-upload">
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image class="avatar-img" src="{{avatarUrl || '/assets/icons/default-avatar.png'}}" mode="aspectFill" lazy-load="true"></image>
+    </button>
+    <text class="avatar-tip">点击更换头像</text>
+  </view>
+
+  <!-- 表单区域 -->
+  <form class="register-form" bindsubmit="onSubmit">
+    <!-- 昵称输入 -->
+    <view class="form-group">
+      <label class="form-label">昵称</label>
+      <input class="form-input" type="nickname" name="nickname" placeholder="请输入昵称" value="{{nickname}}" bindinput="onNicknameInput" required/>
+    </view>
+
+    <!-- 手机号授权 -->
+    <view class="form-group">
+      <label class="form-label">手机号</label>
+      <button class="phone-btn" open-type="getRealtimePhoneNumber" bindgetrealtimephonenumber="onGetPhoneNumber">
+        {{phoneNumber || '点击授权手机号'}}
+      </button>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" form-type="submit" disabled="{{!canSubmit}}">
+      注册并登录
+    </button>
+  </form>
+
+
+  <view class="agreement">
+    注册即表示同意我们的<text class="link">用户协议</text>和<text class="link">隐私政策</text>
+  </view>
+</view>

@@ -1,0 +1,157 @@
+.search-result-container {
+  padding-bottom: 20rpx;
+  background-color: #f8f8f8;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 固定头部 */
+.fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #f8f8f8;
+  z-index: 10;
+  box-shadow: 0 1rpx 10rpx rgba(0, 0, 0, 0.05);
+  height: 160rpx;
+}
+
+/* 可滚动内容 */
+.scrollable-content {
+  padding: 0;
+  margin-top: 160rpx;
+  height: calc(100vh - 160rpx);
+  overflow: hidden;
+  background-color: #f8f8f8;
+}
+
+/* 确保搜索结果内容没有额外的内边距导致空白 */
+.search-result-content {
+  padding: 0;
+  flex: 1;
+  background-color: #f8f8f8;
+}
+
+/* 商品列表容器 */
+.product-list {
+  padding: 0;
+  background-color: #f8f8f8;
+}
+
+/* 搜索输入区域样式 */
+.search-input-section {
+  padding: 20rpx;
+  background-color: #ffffff;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  background-color: #f5f5f5;
+  border-radius: 40rpx;
+  padding: 0 24rpx;
+  height: 68rpx;
+}
+
+.search-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 12rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.clear-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-left: 12rpx;
+}
+
+/* 排序和筛选栏样式 */
+.sort-filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  background-color: #ffffff;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.sort-item {
+  display: flex;
+  align-items: center;
+  padding: 0 32rpx;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.sort-item.active {
+  color: #1989fa;
+}
+
+.sort-icon {
+  width: 28rpx;
+  height: 28rpx;
+  margin-left: 4rpx;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  padding: 0 32rpx;
+  font-size: 28rpx;
+  color: #333333;
+  border-left: 1rpx solid #eeeeee;
+}
+
+.filter-icon {
+  width: 28rpx;
+  height: 28rpx;
+  margin-left: 8rpx;
+}
+
+/* 搜索结果内容区域样式 */
+.search-result-content {
+  padding: 16rpx;
+}
+
+/* 空状态样式 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 32rpx;
+}
+
+/* 加载中状态样式 */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60rpx 0;
+  font-size: 28rpx;
+  color: #999999;
+}
+
+/* 加载更多样式 */
+.load-more {
+  text-align: center;
+  padding: 32rpx 0;
+  font-size: 26rpx;
+  color: #999999;
+}

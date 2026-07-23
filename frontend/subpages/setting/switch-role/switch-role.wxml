@@ -1,0 +1,50 @@
+<!-- 切换角色页面 -->
+<view class="switch-role-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-left" bindtap="onBackTap">
+    </view>
+    <view class="header-title"></view>
+    <view class="header-right"></view>
+  </view>
+
+<view class="role-container">
+  <view class="role-title">请选择您的角色</view>
+  <view class="role-list">
+    <!-- 显示用户所有角色 -->
+    <block wx:if="{{roleList.length > 0}}">
+      <view wx:for="{{roleList}}" wx:key="key" class="role-item {{currentRoleKey === item.key ? 'selected' : ''}}" data-key="{{item.key}}" bindtap="onRoleSelect">
+        <image class="role-avatar" src="{{avatarTempPaths[item.data.avatarUrl] || '/assets/icons/default-avatar.png'}}" lazy-load="true"></image>
+        <view class="role-info">
+          <view class="role-name">{{item.data.nickName}}</view>
+          <view class="role-type">{{item.data.roleType}}</view>
+          <view class="role-status">状态: {{item.data.status}}</view>
+        </view>
+        <view class="role-check" wx:if="{{currentRoleKey === item.key}}">
+          
+        </view>
+      </view>
+    </block>
+    <!-- 角色列表为空时的提示 -->
+    <view class="no-role-tip" wx:else>
+      暂无角色，请添加新角色
+    </view>
+    
+    <!-- 添加新角色按钮 -->
+    <view class="add-role-btn" bindtap="onAddRoleTap">
+      <image src="/assets/icons/add-role.png" class="add-icon" lazy-load="true"></image>
+      <text class="add-text">商家入驻</text>
+    </view>
+  </view>
+</view>
+
+<view class="role-explanation">
+  <view class="explanation-title">角色说明：</view>
+  <view class="explanation-content">
+    切换角色后，您的界面和功能权限将根据所选角色进行调整。
+  </view>
+  <view class="explanation-content">
+    切换角色不会影响您的账户数据和已购买的商品。
+  </view>
+</view>
+</view>

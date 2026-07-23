@@ -1,0 +1,45 @@
+@import "../product-edit/index.wxss";
+
+/* 修改页特有的排序控制样式（尽量轻量） */
+.sort-controls {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 8rpx;
+}
+.sort-btn {
+  background-color: #f5f5f5;
+  color: #666;
+  font-size: 24rpx;
+  border-radius: 20rpx;
+  padding: 6rpx 16rpx;
+}
+.sort-btn::after { border: none; }
+
+button.match-old-btn[type=primary] {
+  background-color: #3c4faf;
+  color: #fff;
+}
+.match-old-btn {
+  margin-top: 16rpx;
+  border-radius: 30rpx;
+}
+.match-old-btn::after { border: none; }
+
+/* 标签名编辑输入框 */
+.label-name-input {
+  flex: 1;
+  border: 1px solid #e5e5e5;
+  padding: 10rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  background-color: #fff;
+}
+
+/* 详情图单行布局 */
+.detail-image-list { display: flex; flex-direction: column; gap: 16rpx; }
+.detail-image-row { padding: 12rpx 0; border-bottom: 1px solid #f0f0f0; }
+.row-controls { display: flex; justify-content: flex-start; padding: 8rpx 0; }
+.row-controls.top { margin-bottom: 8rpx; }
+.row-controls.bottom { margin-top: 8rpx; }
+.image-wrapper { position: relative; }
+.detail-image-full { width: 100%; border-radius: 8rpx; background-color: #fafafa; }

@@ -1,0 +1,47 @@
+<!-- 搜索结果页面 -->
+<view class="search-result-container">
+  <!-- 固定头部：搜索输入区域 + 排序和筛选栏 -->
+  <view class="fixed-header" catchtouchmove="onFixedHeaderTouchMove">
+    <!-- 搜索输入区域 -->
+    <view class="search-input-section">
+      <view class="search-input-wrapper" bindtap="onSearchBoxTap">
+        <image class="search-icon" src="/assets/icons/magnifier.png" mode="aspectFit"></image>
+        <text class="search-input">{{keyword}}</text>
+        <text class="clear-text" bindtap="onClearKeyword" wx:if="{{keyword}}">清除</text>
+      </view>
+    </view>
+
+    <!-- 排序和筛选栏 -->
+    <view class="sort-filter-bar">
+      <view class="sort-item {{sortBy === 'sales' ? 'active' : ''}}" bindtap="onSortBySales">
+        <text>销量</text>
+      </view>
+      <view class="sort-item {{sortBy === 'price' ? 'active' : ''}}" bindtap="onSortByPrice">
+        <text>价格</text>
+        <image class="sort-icon" src="/assets/icons/sort-{{priceSortOrder}}.png" mode="aspectFit" wx:if="{{sortBy === 'price'}}"></image>
+      </view>
+      <view class="filter-item" bindtap="onFilter">
+        <text>筛选</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 可滚动内容：搜索结果 -->
+  <scroll-view class="scrollable-content" scroll-y="true" bindscrolltolower="onLoadMore" enable-back-to-top="true" scroll-with-animation="true">
+    <!-- 搜索结果内容区域 -->
+    <view class="search-result-content">
+      <!-- 使用商品列表组件展示搜索结果 -->
+      <product-list
+        products="{{products}}"
+        loading="{{loading}}"
+        has-more="{{hasMore}}"
+        current-page="{{currentPage}}"
+        total-pages="{{totalPages}}"
+        show-management-actions="{{false}}"
+        show-deal-bar="{{false}}"
+        bind:productclick="onProductTap"
+        bind:loadmore="onLoadMore"
+      />
+    </view>
+  </scroll-view>
+</view>

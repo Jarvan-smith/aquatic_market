@@ -1,0 +1,184 @@
+<!-- 商家详情页面 -->
+<view class="business-detail-container">
+  <!-- 加载提示 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <view class="loading-content">
+      <text class="loading-text">加载中...</text>
+    </view>
+  </view>
+  
+  <!-- 商家详情内容 -->
+  <scroll-view class="detail-scroll" scroll-y="true" shows-scrollbar="false">
+    <!-- 商家基本信息 -->
+    <view class="detail-section">
+      <text class="section-title">基本信息</text>
+      
+      <view class="avatar-section">
+        <image class="business-avatar" src="{{avatarPath}}" mode="aspectFill"></image>
+        <text class="business-name">{{merchantDetails.nickName || '未知商家'}}</text>
+        <text class="business-type">商家类型：{{merchantDetails.roleType || '未设置'}}</text>
+        <text class="business-phone">联系电话：{{merchantDetails.phoneNum || '未设置'}}</text>
+        <text class="business-status">状态：{{roleStatusText}}</text>
+      </view>
+    </view>
+    
+    <!-- 证件信息 -->
+    <view class="detail-section">
+      <text class="section-title">证件信息</text>
+      
+      <view class="documents-section">
+        <view class="document-item">
+          <text class="document-label">营业执照</text>
+          <image class="document-image" src="{{businessLicensePath}}" mode="aspectFill" bindtap="previewImage" data-type="license"></image>
+        </view>
+        
+        <view class="document-row">
+          <view class="document-item half">
+            <text class="document-label">身份证正面</text>
+            <image class="document-image" src="{{idFrontPath}}" mode="aspectFill" bindtap="previewImage" data-type="idFront"></image>
+          </view>
+          
+          <view class="document-item half">
+            <text class="document-label">身份证背面</text>
+            <image class="document-image" src="{{idBackPath}}" mode="aspectFill" bindtap="previewImage" data-type="idBack"></image>
+          </view>
+        </view>
+        
+        <!-- 更改证件按钮 -->
+        <view class="document-buttons">
+          <button class="change-doc-btn" bindtap="onChangeBusinessLicense" size="mini">更改营业执照</button>
+          <button class="change-doc-btn" bindtap="onChangeIdFront" size="mini">更改身份证正面</button>
+          <button class="change-doc-btn" bindtap="onChangeIdBack" size="mini">更改身份证背面</button>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 资质文件 -->
+    <view class="detail-section">
+      <view class="section-header">
+        <text class="section-title">资质文件</text>
+        <button class="add-btn" bindtap="onAddQualification" size="mini" type="primary">添加</button>
+      </view>
+      
+      <view class="qualifications-section">
+        <block wx:if="{{qualifications.length > 0}}">
+          <view wx:for="{{qualifications}}" wx:key="id" class="qualification-item">
+            <view class="qualification-image-section">
+              <image 
+                class="qualification-image" 
+                src="{{item.tempFilePath || '/assets/icons/license-example.jpg'}}" 
+                mode="aspectFill" 
+                bindtap="previewQualificationImage" 
+                data-index="{{index}}"
+              ></image>
+              <button 
+                class="delete-btn" 
+                bindtap="onDeleteQualification" 
+                data-index="{{index}}" 
+                size="mini" 
+                type="warn"
+              >删除</button>
+            </view>
+            
+            <view class="qualification-info">
+              <view class="form-item">
+                <text class="form-label">文件名称</text>
+                <input 
+                  class="form-input" 
+                  value="{{item.title || ''}}" 
+                  bindinput="onTitleInput" 
+                  data-index="{{index}}"
+                  placeholder="请输入文件名称"
+                ></input>
+              </view>
+              
+              <view class="form-item">
+                <text class="form-label">到期日</text>
+                <picker mode="date" value="{{item.expirationTime || ''}}" start="2024-01-01" end="2050-12-31" bindchange="onExpirationChange" data-index="{{index}}">
+                  <view class="form-input picker-input">{{item.expirationTime || '请选择到期日'}}</view>
+                </picker>
+              </view>
+            </view>
+          </view>
+        </block>
+        
+        <view wx:else class="empty-qualifications">
+          <text class="empty-text">暂无资质文件，点击"添加"按钮上传</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 可编辑信息 -->
+    <view class="detail-section">
+      <text class="section-title">编辑信息</text>
+      
+      <view class="form-section">
+        <view class="form-item">
+          <text class="form-label">经营地址</text>
+          <input class="form-input" value="{{merchantDetails.businessAddress || ''}}" bindinput="onBusinessAddressInput" placeholder="请输入经营地址"></input>
+        </view>
+        
+        <view class="form-item">
+          <text class="form-label">经营范围</text>
+          <input class="form-input" value="{{merchantDetails.businessScope || ''}}" bindinput="onBusinessScopeInput" placeholder="请输入经营范围" maxlength="254"></input>
+        </view>
+        
+        <view class="form-item">
+          <text class="form-label">经营期限</text>
+          <picker mode="date" value="{{merchantDetails.businessTerm || ''}}" start="1900-01-01" end="2050-12-31" bindchange="onDateChange" data-field="businessTerm">
+            <view class="form-input picker-input">{{merchantDetails.businessTerm || '请选择经营期限'}}</view>
+          </picker>
+        </view>
+        
+        <view class="form-item">
+          <text class="form-label">经营类型</text>
+          <input class="form-input" value="{{merchantDetails.businessType || ''}}" bindinput="onBusinessTypeInput" placeholder="请输入经营类型"></input>
+        </view>
+        
+        <view class="form-item">
+          <text class="form-label">国家/地区代码</text>
+          <input class="form-input" value="{{merchantDetails.countryCode || ''}}" bindinput="onCountryCodeInput" placeholder="请输入国家/地区代码"></input>
+        </view>
+        
+        <view class="form-item">
+          <text class="form-label">联系人</text>
+          <input class="form-input" value="{{merchantDetails.operator || ''}}" bindinput="onOperatorInput" placeholder="请输入联系人"></input>
+        </view>
+        
+        <view class="form-item">
+          <text class="form-label">注册日期</text>
+          <picker mode="date" value="{{merchantDetails.registrationDate || ''}}" start="1900-01-01" end="2050-12-31" bindchange="onDateChange" data-field="registrationDate">
+            <view class="form-input picker-input">{{merchantDetails.registrationDate || '请选择注册日期'}}</view>
+          </picker>
+        </view>
+        
+        <view class="form-item">
+          <text class="form-label">社会信用代码</text>
+          <input class="form-input" value="{{merchantDetails.socialCreditCode || ''}}" bindinput="onSocialCreditCodeInput" placeholder="请输入社会信用代码"></input>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 按钮组 - 根据角色类型显示不同按钮 -->
+    <view class="submit-section">
+      <view class="btn-group">
+        <!-- 运维角色显示审核按钮 -->
+        <block wx:if="{{currentRoleType === '运维'}}">
+          <button class="reject-btn" bindtap="onReject" loading="{{isSubmitting}}">拒绝</button>
+          <button class="approve-btn" bindtap="onApprove" loading="{{isSubmitting}}">通过</button>
+        </block>
+        <!-- 非运维角色显示提交按钮 -->
+        <block wx:else>
+          <view class="action-buttons" wx:if="{{roleStatusText === '营业中'}}">
+            <button class="close-btn" bindtap="onCloseBusiness" loading="{{isSubmitting}}" type="warn" size="mini">歇业</button>
+            <button class="submit-btn" bindtap="onSubmit" loading="{{isSubmitting}}" type="primary" size="mini">提交</button>
+          </view>
+          <!-- 非营业中状态只显示提交按钮 -->
+          <view wx:else class="single-button">
+            <button class="submit-btn" bindtap="onSubmit" loading="{{isSubmitting}}" type="primary" size="mini">提交</button>
+          </view>
+        </block>
+      </view>
+    </view>
+  </scroll-view>
+</view>

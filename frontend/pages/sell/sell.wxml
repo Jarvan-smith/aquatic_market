@@ -1,0 +1,81 @@
+<!--pages/sell/sell.wxml-->
+<view class="container">
+  
+
+  <!-- 预订单轮播区域 -->
+  <view class="banner-section">
+    <text class="banner-title">预订中</text>
+    <view class="carousel-area">
+      <text class="carousel-title">预订单轮播区域</text>
+    </view>
+  </view>
+
+  <!-- 订单模块 -->
+  <view class="module-section">
+    <text class="module-title">订单</text>
+    <view class="module-grid">
+      <view class="module-item" bindtap="navigateToOrderManagement">
+        <image src="/assets/icons/orderList.png" mode="aspectFit"></image>
+        <text>订单管理</text>
+      </view>
+      <view class="module-item" bindtap="navigateToOrderDelivery">
+        <image src="/assets/icons/order-shipping.png" mode="aspectFit"></image>
+        <text>打单发货</text>
+      </view>
+      <view class="module-item" bindtap="navigateToAddressManagement">
+        <image src="/assets/icons/addressList.png" mode="aspectFit"></image>
+        <text>地址库管理</text>
+      </view>
+      <view class="module-item" bindtap="navigateToPackageCenter">
+        <image src="/assets/icons/packageCenter.png" mode="aspectFit"></image>
+        <text>包裹中心</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 售后模块 -->
+  <view class="module-section">
+    <text class="module-title">售后</text>
+    <view class="module-grid">
+      <view class="module-item" bindtap="navigateToAfterSaleManagement">
+        <image src="/assets/icons/after-sales.png" mode="aspectFit"></image>
+        <text>售后管理</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品模块 -->
+  <view class="module-section">
+    <text class="module-title">商品</text>
+    <view class="module-grid">
+      <view class="module-item" bindtap="navigateToProductManagement">
+        <image src="/assets/icons/products.png" mode="aspectFit"></image>
+        <text>商品管理</text>
+      </view>
+      <view class="module-item" bindtap="navigateToReviewManagement">
+        <image src="/assets/icons/userEvaluate.png" mode="aspectFit"></image>
+        <text>评价管理</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 店铺模块 -->
+  <view class="module-section">
+    <text class="module-title">店铺</text>
+    <view class="module-grid">
+      <view class="module-item" bindtap="navigateToStoreManagement">
+        <image src="/assets/icons/sell-active.png" mode="aspectFit"></image>
+        <text>店铺管理</text>
+      </view>
+      <view class="module-item" bindtap="navigateToStoreOperation">
+        <image src="/assets/icons/activity-active.png" mode="aspectFit"></image>
+        <text>店铺运营</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部导航栏提示 -->
+  <view class="footer-hint">
+    <text>导航栏</text>
+  </view>
+</view>

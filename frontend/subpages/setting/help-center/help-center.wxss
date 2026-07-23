@@ -1,0 +1,223 @@
+/* 帮助中心页面样式 */
+.help-center-container {
+  background-color: #f7f7f7;
+  min-height: 100vh;
+}
+
+/* 页面头部 */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 90rpx;
+  background-color: #ffffff;
+  padding: 0 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.header-left {
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-left image {
+  width: 24rpx;
+  height: 44rpx;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.header-right {
+  width: 44rpx;
+}
+
+/* 搜索框 */
+.search-section {
+  padding: 20rpx 30rpx;
+  background-color: #ffffff;
+  margin-bottom: 20rpx;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  height: 70rpx;
+  background-color: #f5f5f5;
+  border-radius: 35rpx;
+  padding: 0 20rpx;
+}
+
+.search-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 15rpx;
+}
+
+.search-input {
+  flex: 1;
+  height: 70rpx;
+  font-size: 28rpx;
+  color: #333333;
+  background-color: transparent;
+}
+
+.search-input::placeholder {
+  color: #999999;
+}
+
+/* 常见问题 */
+.faq-section {
+  background-color: #ffffff;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  padding: 30rpx 30rpx 10rpx;
+}
+
+.faq-list {
+  padding: 0 30rpx;
+}
+
+.faq-item {
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx 0;
+}
+
+.faq-question:active {
+  background-color: #f5f5f5;
+}
+
+.faq-question text {
+  font-size: 30rpx;
+  color: #333333;
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.faq-arrow {
+  width: 24rpx;
+  height: 24rpx;
+  color: #999999;
+  transition: transform 0.3s ease;
+}
+
+.faq-answer {
+  padding: 0 0 30rpx;
+}
+
+.faq-answer text {
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.6;
+}
+
+/* 联系客服 */
+.contact-section {
+  background-color: #ffffff;
+  margin-bottom: 20rpx;
+}
+
+.contact-list {
+  padding: 0 30rpx;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+}
+
+.contact-item:active {
+  background-color: #f5f5f5;
+}
+
+.contact-icon {
+  width: 44rpx;
+  height: 44rpx;
+  margin-right: 20rpx;
+}
+
+.contact-icon image {
+  width: 100%;
+  height: 100%;
+}
+
+.contact-text {
+  font-size: 30rpx;
+  color: #333333;
+  flex: 1;
+}
+
+.contact-hint {
+  font-size: 26rpx;
+  color: #999999;
+  margin-right: 10rpx;
+}
+
+.contact-arrow {
+  width: 24rpx;
+  height: 24rpx;
+  color: #999999;
+}
+
+/* 底部提示 */
+.footer-tips {
+  padding: 30rpx;
+  text-align: center;
+}
+
+.footer-tips text {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+/* 适配不同设备的样式 */
+@media screen and (min-width: 768px) {
+  .page-header {
+    padding: 0 40rpx;
+  }
+  
+  .search-section {
+    padding: 25rpx 40rpx;
+  }
+  
+  .section-title {
+    padding: 40rpx 40rpx 15rpx;
+  }
+  
+  .faq-list,
+  .contact-list {
+    padding: 0 40rpx;
+  }
+  
+  .faq-question,
+  .contact-item {
+    padding: 35rpx 0;
+  }
+}

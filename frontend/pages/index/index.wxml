@@ -1,0 +1,50 @@
+<view class="home-container">
+  <!-- 固定头部：搜索栏 + 分类 -->
+  <view class="fixed-header">
+    <!-- 搜索栏 -->
+    <view class="search-bar">
+      <image class="search-icon" src="/assets/icons/magnifier.png" mode="aspectFit"></image>
+      <input class="search-input" placeholder="搜索商品" placeholder-style="text-align:center;" confirm-type="search" disabled="{{true}}" bindtap="onSearchBoxTap" />
+    </view>
+
+    <!-- 分类选项 -->
+    <view class="category-section">
+      <!-- 提示信息：左滑更多 -->
+      <view class="category-tip">左滑更多</view>
+      
+      <!-- 第一行：活鲜、冰鲜、冻品、干货（可横向滚动） -->
+      <scroll-view class="category-scroll" scroll-x="true" show-scrollbar="false">
+        <view class="category-row">
+          <view class="category-item {{selectedDetailType === '活鲜' ? 'selected' : ''}}" bindtap="onDetailTypeSelect" data-type="活鲜">活鲜</view>
+          <view class="category-item {{selectedDetailType === '冰鲜' ? 'selected' : ''}}" bindtap="onDetailTypeSelect" data-type="冰鲜">冰鲜</view>
+          <view class="category-item {{selectedDetailType === '冻品' ? 'selected' : ''}}" bindtap="onDetailTypeSelect" data-type="冻品">冻品</view>
+          <view class="category-item {{selectedDetailType === '干货' ? 'selected' : ''}}" bindtap="onDetailTypeSelect" data-type="干货">干货</view>
+          <view class="category-item {{selectedDetailType === '幼苗' ? 'selected' : ''}}" bindtap="onDetailTypeSelect" data-type="幼苗">幼苗</view>
+          <view class="category-item {{selectedDetailType === '即食产品' ? 'selected' : ''}}" bindtap="onDetailTypeSelect" data-type="即食产品">即食产品</view>
+          <view class="category-item {{selectedDetailType === '水产设备' ? 'selected' : ''}}" bindtap="onDetailTypeSelect" data-type="水产设备">水产设备</view>        </view>
+      </scroll-view>
+      
+      <!-- 第二行：海水区、淡水区 -->
+      <view class="category-row">
+        <view class="category-item {{selectedProductType === '咸水' ? 'selected' : ''}}" bindtap="onProductTypeSelect" data-type="咸水">海水区</view>
+        <view class="category-item {{selectedProductType === '淡水' ? 'selected' : ''}}" bindtap="onProductTypeSelect" data-type="淡水">淡水区</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 可滚动内容：商品列表 -->
+  <scroll-view class="scrollable-content" scroll-y="true" bindscrolltolower="onScrollToLower">
+    <product-list
+      products="{{displayProducts}}"
+      loading="{{loading}}"
+      has-more="{{hasMore}}"
+      current-page="{{currentPage}}"
+      total-pages="{{totalPages}}"
+      show-management-actions="{{false}}"
+      show-deal-bar="{{false}}"
+      bind:productclick="onProductTap"
+      bind:loadmore="onLoadMore"
+      bind:imagesloaded="onImagesLoaded"
+    />
+  </scroll-view>
+</view>
